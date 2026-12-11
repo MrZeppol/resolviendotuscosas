@@ -288,10 +288,10 @@ def main(ep_dir):
     put("pop", L["Y3"]["start"] + 0.2); put("pop", L["Y3"]["start"] + L["Y3"]["dur"] * 0.55)
     put("pop", L["W3"]["start"] + 0.4)
     # controles: ding por cada ítem de la lista (mismos tiempos que el render)
-    for frac in [0.12, 0.30, 0.50, 0.75]:
+    for frac in [0.12, 0.55, 0.70, 0.88]:
         put("ding", L["Y4"]["start"] + L["Y4"]["dur"] * frac, 0.8)
-    put("click", L["Y4"]["start"] + L["Y4"]["dur"] * 0.32, 0.9)
-    put("candado", L["Y4"]["start"] + L["Y4"]["dur"] * 0.52, 1.0)
+    put("click", L["Y4"]["start"] + L["Y4"]["dur"] * 0.55, 0.9)
+    put("candado", L["Y4"]["start"] + L["Y4"]["dur"] * 0.71, 1.0)
     for frac in [0.1, 0.45, 0.78]:
         put("ding", L["Y5"]["start"] + L["Y5"]["dur"] * frac, 0.8)
     for k in range(6):

@@ -35,8 +35,8 @@
      "texto": "Uy, y el limpiador ese... ni le leí la ficha de datos de seguridad."},
 
     {"id": "Y4", "escena": "controles", "pausa_antes": 0.5, "personaje": "YESID",
-     "texto": "Por eso planeamos primero: hacemos el AST, cortamos la energía, bloqueamos con candado y tarjeta, y verificamos que no haya tensión.",
-     "tts": "Por eso planeamos primero: hacemos el, a, ese, te. Cortamos la energía, bloqueamos con candado y tarjeta, y verificamos que no haya tensión."},
+     "texto": "Por eso planeamos primero: hacemos el AST, y Martín, nuestro electricista autorizado, corta la energía, bloquea con candado y tarjeta y verifica que no haya tensión.",
+     "tts": "Por eso planeamos primero: hacemos el, a, ese, te. Y Martín, nuestro electricista autorizado, corta la energía, bloquea con candado y tarjeta y verifica que no haya tensión."},
     {"id": "Y5", "escena": "controles", "personaje": "YESID",
      "texto": "Inspeccionamos la hidrolavadora y la extensión, usamos el GFCI lejos del agua y señalizamos el área.",
      "tts": "Inspeccionamos la hidrolavadora y la extensión. Usamos el, je, efe, ce, i, lejos del agua, y señalizamos el área."},

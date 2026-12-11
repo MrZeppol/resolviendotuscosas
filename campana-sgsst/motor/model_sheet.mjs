@@ -64,9 +64,9 @@ await page.evaluate((logo) => {
   ids.forEach((id, i) => {
     const x = 170 + i * 316, P = PERSONAJES[id];
     s += trabajador(id, { x, y: 860, s: .95, sonrisa: .7, epp: id === 'KRISS' ? {} : { gafas: true } }).svg;
-    s += texto(x, 920, P.nombre, { size: 32, weight: 900 }) + texto(x, 955, P.cargo.length > 26 ? P.cargo.split(/ [·\/] /)[0] : P.cargo, { size: 20, font: 'Nunito', weight: 800, fill: '#33413a' });
-    if (P.provisional) s += `<rect x="${x - 70}" y="975" width="140" height="34" rx="17" fill="${C.naranjaJM}"/>` + texto(x, 999, 'PROVISIONAL', { size: 18, fill: '#fff', weight: 900 });
-    else s += `<rect x="${x - 70}" y="975" width="140" height="34" rx="17" fill="${C.verdeJM}"/>` + texto(x, 999, 'OFICIAL', { size: 18, fill: '#fff', weight: 900 });
+    s += texto(x, 920, P.nombre, { size: 32, weight: 900 }) + (P.cargo.length > 26 && /[·\/]/.test(P.cargo) ? P.cargo.split(/ [·\/] /).map((c, i) => texto(x, 950 + i * 24, c, { size: 19, font: 'Nunito', weight: 800, fill: '#33413a' })).join('') : texto(x, 955, P.cargo, { size: 20, font: 'Nunito', weight: 800, fill: '#33413a' }));
+    if (P.provisional) s += `<rect x="${x - 85}" y="988" width="170" height="34" rx="17" fill="${C.naranjaJM}"/>` + texto(x, 1012, 'PROVISIONAL', { size: 18, fill: '#fff', weight: 900 });
+    else s += `<rect x="${x - 85}" y="988" width="170" height="34" rx="17" fill="${C.verdeJM}"/>` + texto(x, 1012, 'OFICIAL', { size: 18, fill: '#fff', weight: 900 });
   });
   s += texto(960, 1062, 'Los personajes marcados como PROVISIONAL se ajustarán con fotos o descripciones reales del equipo JM.', { size: 22, font: 'Nunito', weight: 800, fill: '#555' });
   document.getElementById('v').innerHTML = s;

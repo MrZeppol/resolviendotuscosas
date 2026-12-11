@@ -34,7 +34,7 @@
 **Obligaciones legales (marco general, Colombia):**
 - **Decreto 1072 de 2015**, Libro 2, Parte 2, Título 4, Capítulo 6: obligación del empleador de identificar peligros, evaluar y valorar riesgos y aplicar medidas de prevención y control siguiendo la jerarquía (eliminación, sustitución, controles de ingeniería, controles administrativos, EPP).
 - **Resolución 0312 de 2019**: estándares mínimos del SG-SST (incluye identificación de peligros y medidas de prevención y control).
-- **Reglamento Técnico de Instalaciones Eléctricas (RETIE)**: reglas de oro para trabajos sin tensión. *El PR-SGI-25 de JM cita como vigente la Resolución 40284 del 23 de junio de 2026; no la verifiqué de forma independiente: confírmenla en la matriz FR-SGI-45.*
+- **Reglamento Técnico de Instalaciones Eléctricas (RETIE)**: reglas de oro para trabajos sin tensión. *El PR-SGI-25 de JM cita como vigente la Resolución 40284 del 23 de junio de 2026; **confirmada por el Líder SGI (11/12/2026)**.*
 - **Productos químicos – SGA**: disponer de fichas de datos de seguridad y etiquetado acorde al SGA (Decreto 1496 de 2018 y Resolución 773 de 2021 del Ministerio del Trabajo). *Confirmen la vigencia en la matriz FR-SGI-45.*
 - **Ley 1562 de 2012**: Sistema General de Riesgos Laborales.
 
@@ -42,9 +42,14 @@
 
 **Recomendaciones preventivas del video (sensibilización):** «planear antes de empezar», «cualquiera puede detener una actividad insegura», revisar la FDS antes de usar cualquier químico.
 
-## 5. Puntos a validar por el Líder SGI antes de difundir
-1. **Quién bloquea y verifica la tensión.** En el video lo hace Yesid con guantes dieléctricos. Según PR-SGI-25, la verificación la hace personal calificado y el permiso lo firma el supervisor de la contratante. Si en JM esta maniobra le corresponde a **Martín** (electricista líder autorizado), se puede cambiar el personaje en un próximo ajuste.
-2. Que el **limpiador de serpentín** que usa JM requiera guantes de nitrilo y gafas según su FDS (el AST-390 indica guantes de nitrilo y consultar FDS; el video no menciona marca ni producto).
+## 5. Puntos validados y pendientes
+**Validados por el Líder SGI (11/12/2026) y aplicados en la versión v2 del video:**
+- ✅ **Quién bloquea y verifica la tensión:** lo hace **Martín**, electricista líder autorizado. En v2 Martín corta la energía, bloquea con candado y tarjeta y verifica ausencia de tensión con guantes dieléctricos; Yesid explica y sostiene el AST.
+- ✅ **FDS del limpiador de serpentín:** exige guantes de nitrilo y gafas (coincide con lo que muestra el video).
+- ✅ **RETIE:** Resolución 40284 de 2026 confirmada como vigente.
+- ✅ **Cascos:** todo el personal usa casco blanco; Kriss usa casco verde (su labor es principalmente de oficina).
+
+**Aún por confirmar (menores):**
 3. Protección auditiva: el AST marca «protección sencilla» (tapones); el video muestra tapones naranja.
 4. Botas: el AST marca botas de caucho y dieléctricas; el video muestra **botas de caucho** para el lavado.
 

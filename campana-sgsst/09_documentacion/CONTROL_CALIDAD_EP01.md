@@ -1,10 +1,10 @@
 # Control de calidad – EP01 «¡Wilin, detente! No empieces todavía»
-*Revisión: 11/12/2026 · Archivo: `07_videos_finales/EP01_FINAL_1080p.mp4`*
+*Revisión v2: 11/12/2026 (aplica validaciones del Líder SGI) · Archivo: `07_videos_finales/EP01_FINAL_1080p.mp4`*
 
 ## A. Técnico / audiovisual
 | Verificación | Resultado |
 |---|---|
-| Duración 60–90 s | ✅ 82,6 s |
+| Duración 60–90 s | ✅ 84,6 s |
 | Formato 16:9 1080p | ✅ 1920×1080, H.264, 25 fps, yuv420p (compatible con TV, PC y celulares) |
 | Audio | ✅ AAC 48 kHz, 192 kbps estéreo · volumen medio −19,9 dB, pico −0,5 dB (sin saturación) |
 | Subtítulos en español | ✅ Quemados en el video (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt` + versión MP4 con pista de subtítulos activable |
@@ -23,11 +23,11 @@
 | Peligros tomados de documentos de JM | ✅ AST-390, FR-SGI-46 (Aux. refrigeración), PR-SGI-25 |
 | Controles por jerarquía, no solo EPP | ✅ Aislamiento de energía → GFCI → AST/permiso/señalización/FDS/inspección → EPP («última barrera, no la única») |
 | EPP coincide con el AST-390 | ✅ Casco, gafas, protección auditiva, guantes de nitrilo, delantal impermeable, botas de caucho; guantes dieléctricos al maniobrar el breaker |
-| Maniobra del breaker | ✅ Con guantes dieléctricos y desde un costado del tablero (AST-390 paso 6) |
+| Maniobra del breaker | ✅ La hace **Martín** (electricista líder autorizado, validado por el Líder SGI) con guantes dieléctricos y desde un costado del tablero (AST-390 paso 6); tarjeta «Bloqueado: Martín» |
 | No se inventaron requisitos legales | ✅ Solo se citan normas generales; las específicas se marcan «confirmar en FR-SGI-45» |
 | Wilin no es irresponsable / Yesid no es autoritario | ✅ Wilin actúa por afán y confianza; Yesid detiene, explica y acompaña |
 | Aviso de que es sensibilización | ✅ En el cierre del video |
-| Validación del Líder SGI | ⚠️ **Pendiente** – ver puntos de la sección 5 de `02_guiones/EP01_analisis_tecnico_SST.md` |
+| Validación del Líder SGI | ✅ Respondidas: quién bloquea (Martín), FDS (nitrilo + gafas), RETIE Res. 40284/2026, color de cascos. ⚠️ Pendiente aprobación final tras ver la v2 |
 
 ## C. Limitaciones conocidas
 - Estilo 2.5D vectorial (no 3D semirrealista).

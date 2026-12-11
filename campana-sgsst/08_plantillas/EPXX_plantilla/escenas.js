@@ -105,7 +105,7 @@
     if (st.bloqueo > 0) {
       const k = back(st.bloqueo);
       s += `<g transform="translate(${bx},${by + 34}) scale(${k})"><path d="M-12,0 L-12,-14 A12,12 0 0 1 12,-14 L12,0" stroke="#bfc4c9" stroke-width="5" fill="none"/><rect x="-17" y="-2" width="34" height="28" rx="5" fill="${C.rojo}"/><circle cx="0" cy="10" r="4" fill="#600"/></g>`;
-      s += `<g transform="translate(${bx + 10},${by + 60}) rotate(${-8 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,12" stroke="#333" stroke-width="2"/><rect x="-34" y="12" width="68" height="92" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-34" y="12" width="68" height="24" rx="6" fill="${C.rojo}"/><text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#fff">PELIGRO</text><text x="0" y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="72" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" fill="#444">Bloqueado: Yesid</text></g>`;
+      s += `<g transform="translate(${bx + 10},${by + 60}) rotate(${-8 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,12" stroke="#333" stroke-width="2"/><rect x="-34" y="12" width="68" height="92" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-34" y="12" width="68" height="24" rx="6" fill="${C.rojo}"/><text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#fff">PELIGRO</text><text x="0" y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="72" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" fill="#444">Bloqueado: Martín</text></g>`;
     }
     // detector de tensión
     if (st.tester > 0) {
@@ -198,10 +198,10 @@
     return `<g opacity=".95"><rect x="30" y="30" width="270" height="78" rx="14" fill="#fff" opacity=".92"/><image href="${window.LOGO}" x="40" y="38" width="230" height="64"/></g>`;
   }
 
-  function rotulo(t, a, b, titulo, sub, color = C.verdeJM) {
+  function rotulo(t, a, b, titulo, sub, color = C.verdeJM, x0 = 40, y0 = 130) {
     const o = win(t, a, b, .35, .35); if (o <= 0) return '';
-    const dx = (1 - easeOut(seg(t, a, a + .5))) * -500;
-    return `<g opacity="${o}" transform="translate(${40 + dx},130)"><rect width="820" height="120" rx="16" fill="rgba(13,22,34,.88)"/><rect width="14" height="120" rx="6" fill="${color}"/>` +
+    const dx = (1 - easeOut(seg(t, a, a + .5))) * (x0 > 600 ? 500 : -500);
+    return `<g opacity="${o}" transform="translate(${x0 + dx},${y0})"><rect width="820" height="120" rx="16" fill="rgba(13,22,34,.88)"/><rect width="14" height="120" rx="6" fill="${color}"/>` +
       texto(40, 52, titulo, { size: 40, fill: '#fff', anchor: 'start', weight: 900 }) + texto(40, 96, sub, { size: 28, fill: '#cfe7d7', anchor: 'start', font: 'Nunito', weight: 700 }) + `</g>`;
   }
 
@@ -332,9 +332,9 @@
     if (t < tIn - .5) return intro(t, TL) + subtitulos(t, TL.subtitulos);
 
     // ---------------- estado de la historia ----------------
-    const energizado = t < at('Y4', .32);
-    const bloqueo = seg(t, at('Y4', .5), at('Y4', .5) + .5);
-    const tester = seg(t, at('Y4', .72), at('Y4', .72) + .4) * (1 - seg(t, at('Y5', .05), at('Y5', .05) + .4));
+    const energizado = t < at('Y4', .55);
+    const bloqueo = seg(t, at('Y4', .70), at('Y4', .70) + .5);
+    const tester = seg(t, at('Y4', .86), at('Y4', .86) + .4) * (1 - seg(t, at('Y5', .05), at('Y5', .05) + .4));
     const fueraAgua = seg(t, at('Y5', .42), at('Y5', .42) + .9);
     const gfci = seg(t, at('Y5', .45), at('Y5', .45) + .5);
     const conos = seg(t, at('Y5', .76), at('Y5', .76) + .7);
@@ -390,15 +390,29 @@
     pY.brazoD = [15, 15]; pY.brazoI = [15, 15]; pY.sonrisa = .5;
     if (t >= tAlto && t < L.Y1.end) { pY.brazoI = [100, -10]; pY.cejas = 1; pY.sonrisa = -.2; }        // mano en alto: ¡detente!
     else if (t >= L.Y2.start && t < tCtrl) { pY.brazoI = [55 + 6 * Math.sin(t * 3), 40]; pY.cejas = -.4; pY.sonrisa = 0; }  // señala
-    if (t >= tCtrl && t < L.Y5.start) {          // va al tablero
-      const k = ease(seg(t, tCtrl - .3, tCtrl + .9)); pY.x = lerp(1560, 1520, k);
-      pY.brazoI = [lerp(15, 120, k), lerp(15, 10, k)]; pY.cabeza = -6; pY.sonrisa = .3;
-      if (t > at('Y4', .72)) pY.brazoI = [95, 25];
-      pY.epp.guantes = t > tCtrl + .3 && t < L.Y5.start ? '#d6a300' : false;
-    } else if (t >= L.Y5.start && t < tEPP) { pY.x = 1520; pY.brazoI = [50 + 6 * Math.sin(t * 3), 40]; pY.sonrisa = .5; }
+    if (t >= tCtrl && t < L.Y5.start) {          // explica el AST mientras Martín interviene el tablero
+      const k = ease(seg(t, tCtrl - .6, tCtrl + .6)); pY.x = lerp(1560, 1790, k);
+      pY.brazoI = [lerp(15, 5, k), lerp(15, 110, k)]; pY.sonrisa = .4;
+      pY.brazoD = [25 + 15 * Math.sin(t * 3) * (hablando('YESID', t, TL) ? 1 : 0), 35];
+    } else if (t >= L.Y5.start && t < L.Y5.start + 1) { pY.x = lerp(1790, 1520, ease(seg(t, L.Y5.start, L.Y5.start + 1))); pY.caminando = true; pY.brazoI = [15, 15]; }
+    else if (t >= L.Y5.start && t < tEPP) { pY.x = 1520; pY.brazoI = [50 + 6 * Math.sin(t * 3), 40]; pY.sonrisa = .5; }
     else if (t >= tEPP && t < tOK) { pY.x = 1560; pY.brazoI = [20, 30]; pY.sonrisa = .8; if (t > L.Y6.start) pY.brazoD = [60 + 6 * Math.sin(t * 3), 60]; }
     else if (t >= tOK) { pY.x = 1580; pY.brazoD = [160, 20]; pY.sonrisa = 1; }                       // pulgar arriba
     if (t < yA) pY.x = 2400;
+
+    // ---------------- MARTÍN (electricista líder autorizado: corte, bloqueo y verificación) ----------------
+    const mA = tCtrl - 1.4, mB = tCtrl + .4, mSale = L.Y5.start + .3;
+    const mVisible = t > mA && t < mSale + 1.6;
+    let mx = lerp(2250, 1505, easeOut(seg(t, mA, mB)));
+    if (t > mSale) mx = lerp(1505, 2300, ease(seg(t, mSale, mSale + 1.5)));
+    const pM = { x: mx, y: POS_Y_Y + 5, s: 1, mirar: t > mSale ? 1 : -1, caminando: (t > mA && t < mB) || t > mSale, paso: t * 11, boca: 0, parpadeo: parpadeo(t, .4), epp: { gafas: true, guantes: '#d6a300' } };
+    pM.brazoD = [15, 15]; pM.brazoI = [15, 15]; pM.cabeza = -6; pM.sonrisa = .2;
+    if (t > mB && t < mSale) {
+      const kOp = ease(seg(t, at('Y4', .45), at('Y4', .55)));          // baja el breaker
+      pM.brazoI = [lerp(15, 120, kOp), lerp(15, 10, kOp)];
+      if (t > at('Y4', .62)) pM.brazoI = [110, 15];                    // instala candado y tarjeta
+      if (t > at('Y4', .84)) pM.brazoI = [95, 25];                     // verifica con el probador
+    }
 
     // ---------------- CÁMARA ----------------
     let cam = [960, 560, 1];
@@ -412,7 +426,7 @@
       [L.Y3.start + .1, CHARCO[0] - 20, 780, 1.7],
       [at('Y3', .55), POS_W + 20, 440, 2.0],
       [L.W3.start + .1, QUIM[0] - 60, 700, 1.9],
-      [tCtrl - .2, 1180, 560, 1.3],
+      [tCtrl - .2, 1290, 560, 1.3],
       [L.Y5.start + .2, 420, 620, 1.2],
       [tEPP - .1, 1010, 600, 1.4],
       [L.Y6.start, 1080, 600, 1.4],
@@ -453,14 +467,16 @@
     s += hidrolavadora(HIDRO[0] + (t > tCtrl && t < tEPP ? 0 : 0), HIDRO[1], motorOn, t);
     // personajes
     const Y = trabajador('YESID', pY);
+    const M = mVisible ? trabajador('MARTIN', pM) : null;
     const W = trabajador('WILIN', pW);
+    if (M) s += M.svg;
     s += Y.svg;
     let lz = null;
     if (lanzaW !== null) { lz = lanza(W.manoD, lanzaW, lavando && t > tOK + .6, t, W.s); s += manguera([HIDRO[0] + 60, HIDRO[1] - 52], W.manoD); }
     s += W.svg;
     if (lz) s += lz.svg;
     // tabla AST en manos de Yesid (controles)
-    if (t > tCtrl - .2 && t < at('Y4', .3)) { const [hx, hy] = Y.manoD; s += `<g transform="translate(${hx - 30},${hy - 60})"><rect width="60" height="80" rx="5" fill="#8a5a2b"/><rect x="6" y="10" width="48" height="64" fill="#fff"/><text x="30" y="34" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="15" fill="${C.verdeJMosc}">AST</text><path d="M12,46 h36 M12,56 h36 M12,66 h26" stroke="#999" stroke-width="3"/></g>`; }
+    if (t > tCtrl - .2 && t < L.Y4.end) { const [hx, hy] = Y.manoI; s += `<g transform="translate(${hx - 30},${hy - 60})"><rect width="60" height="80" rx="5" fill="#8a5a2b"/><rect x="6" y="10" width="48" height="64" fill="#fff"/><text x="30" y="34" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="15" fill="${C.verdeJMosc}">AST</text><path d="M12,46 h36 M12,56 h36 M12,66 h26" stroke="#999" stroke-width="3"/></g>`; }
     s += senalizacion(conos);
     // anillos de resaltado (coordenadas de escena)
     s += anillo(t, L.Y2.start + .5, L.Y2.end + .2, TAB.x + TAB.w / 2, TAB.y + TAB.h / 2, 110);
@@ -484,6 +500,7 @@
     s += rotulo(t, tIn + .3, L.W1.start + 2.8, 'Mantenimiento y lavado de aires', 'Actividad: limpieza de unidad con hidrolavadora');
     s += rotulo(t, L.W1.start + 3.0, L.W1.end + .4, 'WILIN', 'Auxiliar técnico de refrigeración', C.naranjaJM);
     s += rotulo(t, L.W2.start - .1, L.W2.end + .2, 'YESID', 'Auxiliar de montajes', C.cascoAzul);
+    s += rotulo(t, L.Y4.start + .2, at('Y4', .5), 'MARTÍN', 'Electricista líder autorizado · bloqueo y verificación', C.amarilloSeg, 1060, 110);
     s += stop(t, tAlto, L.Y1.end + .2);
     // callouts de peligro
     s += callout(t, L.Y2.start + .7, L.Y2.end + .3, { x: 80, y: 150, titulo: 'Equipo energizado + agua', icono: (x, y) => ICON.rayo(x, y, .8), peligro: 'Lavar con el circuito encendido', dano: 'Electrocución, quemaduras' });
@@ -493,9 +510,9 @@
     // lista de controles
     s += lista(t, [
       { t: at('Y4', .12), txt: 'AST y permiso de trabajo' },
-      { t: at('Y4', .30), txt: 'Corte de energía' },
-      { t: at('Y4', .50), txt: 'Bloqueo con candado y tarjeta' },
-      { t: at('Y4', .75), txt: 'Verificar ausencia de tensión' },
+      { t: at('Y4', .55), txt: 'Corte de energía (Martín)' },
+      { t: at('Y4', .70), txt: 'Bloqueo con candado y tarjeta' },
+      { t: at('Y4', .88), txt: 'Verificar ausencia de tensión' },
       { t: at('Y5', .10), txt: 'Inspección preoperacional:\nhidrolavadora y extensión' },
       { t: at('Y5', .45), txt: 'Extensión con GFCI,\nlejos del agua' },
       { t: at('Y5', .78), txt: 'Área señalizada y despejada' }

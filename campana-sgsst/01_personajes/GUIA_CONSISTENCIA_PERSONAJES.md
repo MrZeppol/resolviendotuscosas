@@ -4,7 +4,7 @@ Los personajes **no se dibujan de nuevo en cada episodio**: están definidos una
 ## Uniforme común JM
 - Camisa **verde JM `#1E9E4A`** manga larga, bandas reflectivas en pecho, cintura y antebrazos, logo JM (naranja `#F57C1F`) en el pecho y placa con el nombre.
 - Pantalón azul `#26324a` con banda reflectiva, cinturón negro.
-- Casco con logo JM. **El color del casco identifica al personaje.**
+- Casco con logo JM. **Política de JM: todo el personal usa casco BLANCO; Kriss usa casco VERDE.** Como el casco ya no distingue a los personajes, se diferencian por rasgos fijos (bigote, cabello rizado, barba, canas), estatura y la etiqueta con el nombre en el chaleco.
 - Calzado de seguridad café (por defecto). El EPP adicional se activa por escena: gafas, protección auditiva (tapones), guantes de nitrilo (azules), guantes dieléctricos (amarillos), delantal impermeable (amarillo), botas de caucho (negras con borde amarillo).
 
 ## Personajes oficiales
@@ -15,17 +15,17 @@ Los personajes **no se dibujan de nuevo en cada episodio**: están definidos una
 - **Actividades (FR-SGI-46):** mantenimiento, revisión e instalación de aires acondicionados, ajuste de refrigerante, soldadura de tubería, uso de herramientas y equipos.
 
 ### YESID — Auxiliar de montajes
-- **Rasgos fijos:** piel trigueña `#c99068`, **cabello rizado**, sin bigote, delgado y más alto. **Casco AZUL.** Siempre con gafas de seguridad en campo.
+- **Rasgos fijos:** piel trigueña `#c99068`, **cabello rizado**, sin bigote, delgado y más alto. **Casco BLANCO** (se distingue de Wilin por el cabello rizado, sin bigote y más alto). Siempre con gafas de seguridad en campo.
 - **Personalidad:** amigable, respetuoso, educativo y participativo. Detiene, explica con calma y ayuda a corregir. Nunca regaña.
 - **Voz:** Kokoro `em_alex`, velocidad 1,00.
 
 ## Personajes recurrentes PROVISIONALES (pendientes de validar con JM)
 | Personaje | Cargo | Diseño provisional | Pendiente |
 |---|---|---|---|
-| JULIO CÉSAR | Maestro de construcción / ayudante | Piel oscura, cabello y bigote canosos, robusto. **Casco AMARILLO** | Foto o descripción real, voz |
-| MARTÍN | Gerente · electricista líder autorizado por SierraCol | Barba corta, complexión media. **Casco BLANCO** (se distingue de Wilin por la barba) | Confirmar color de casco y apariencia; es candidato natural para las escenas de bloqueo y verificación de tensión |
-| KRISS | Apoyo administrativo (oficina) | Cabello largo, sin casco en oficina | Vestuario de oficina real, voz femenina, matriz «Aux. Administrativa» |
-| ELKIN | Líder SGI | Cabello corto, sin vello facial. **Casco VERDE** | Foto o descripción real, voz |
+| JULIO CÉSAR | Maestro de construcción / ayudante | Piel oscura, cabello y bigote canosos, robusto. **Casco BLANCO** | Foto o descripción real, voz |
+| MARTÍN | Gerente · electricista líder autorizado por SierraCol | Barba corta, complexión media. **Casco BLANCO** (se distingue por la barba). En EP01 hace el corte, bloqueo y verificación de tensión con guantes dieléctricos | Foto o descripción real de su apariencia, voz |
+| KRISS | Apoyo administrativo (oficina) | Cabello largo. **Casco VERDE** cuando sale a campo; su labor es principalmente de oficina en JM | Vestuario de oficina real, voz femenina, matriz «Aux. Administrativa» |
+| ELKIN | Líder SGI | Cabello corto, sin vello facial. **Casco BLANCO** | Foto o descripción real, voz |
 
 > Para fijar estos personajes envíen una foto o una descripción (tono de piel, cabello, barba/bigote, contextura, color de casco que usan). No se usarán rostros reales sin autorización de la persona.
 

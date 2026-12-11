@@ -41,32 +41,32 @@
     },
     YESID: {
       nombre: 'YESID', cargo: 'Auxiliar de montajes',
-      piel: '#c99068', pielSomb: '#a8714d', pelo: '#2a1a12', casco: C.cascoAzul,
+      piel: '#c99068', pielSomb: '#a8714d', pelo: '#2a1a12', casco: C.cascoBlanco,
       ancho: 0.98, alto: 1.04, bigote: false, peinado: 'rizado', ojos: '#3a2414', cejas: '#2a1a12',
       voz: 'em_alex (Kokoro TTS) · vel. 1.00'
     },
     // ---- Personajes recurrentes PROVISIONALES (diseño a validar con JM) ----
     JULIO: {
       nombre: 'JULIO C.', cargo: 'Maestro de construcción / ayudante', provisional: true,
-      piel: '#8f5e3c', pielSomb: '#6f4529', pelo: '#9a948c', casco: C.amarilloSeg,
+      piel: '#8f5e3c', pielSomb: '#6f4529', pelo: '#9a948c', casco: C.cascoBlanco,
       ancho: 1.18, alto: 0.95, bigote: true, peinado: 'corto', ojos: '#2b1a10', cejas: '#8a847c',
       voz: 'pm_santa / em_santa (pendiente)'
     },
     MARTIN: {
       nombre: 'MARTÍN', cargo: 'Gerente · Electricista líder autorizado', provisional: true,
-      piel: '#b98260', pielSomb: '#966346', pelo: '#3a2c22', casco: '#ffffff', barba: true,
+      piel: '#b98260', pielSomb: '#966346', pelo: '#3a2c22', casco: C.cascoBlanco, barba: true,
       ancho: 1.05, alto: 1.0, bigote: false, peinado: 'corto', ojos: '#2b1a10', cejas: '#3a2c22',
       voz: 'em_alex (pendiente)'
     },
     KRISS: {
       nombre: 'KRISS', cargo: 'Apoyo administrativo (oficina)', provisional: true,
-      piel: '#d29f7c', pielSomb: '#b27f5c', pelo: '#3b2418', casco: null,
+      piel: '#d29f7c', pielSomb: '#b27f5c', pelo: '#3b2418', casco: C.verdeJM,
       ancho: 0.92, alto: 0.93, bigote: false, peinado: 'largo', ojos: '#3a2414', cejas: '#3b2418',
       voz: 'ef_dora (pendiente)'
     },
     ELKIN: {
       nombre: 'ELKIN', cargo: 'Líder SGI', provisional: true,
-      piel: '#c08a62', pielSomb: '#9c6a46', pelo: '#1f1712', casco: C.verdeJM,
+      piel: '#c08a62', pielSomb: '#9c6a46', pelo: '#1f1712', casco: C.cascoBlanco,
       ancho: 1.0, alto: 1.0, bigote: false, peinado: 'corto', ojos: '#2b1a10', cejas: '#1f1712',
       voz: 'em_alex (pendiente)'
     }

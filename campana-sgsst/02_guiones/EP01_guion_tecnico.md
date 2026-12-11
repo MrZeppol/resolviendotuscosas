@@ -1,7 +1,7 @@
 # EP01 – «¡Wilin, detente! No empieces todavía»
 **Serie:** La seguridad comienza antes de trabajar con una buena planeación · **Empresa:** JM Electricidad y Refrigeración Ltda.
 **Actividad:** Mantenimiento y lavado de aires acondicionados (unidad condensadora) con hidrolavadora
-**Duración final:** 82,6 s · **Formato:** 1920×1080 (16:9), 25 fps, H.264 + AAC · **Idioma:** español, subtítulos en español
+**Duración final:** 84,6 s (v2) · **Formato:** 1920×1080 (16:9), 25 fps, H.264 + AAC · **Idioma:** español, subtítulos en español
 
 > Los tiempos exactos salen de `04_escenas/EP01/timeline.json`, que se calcula a partir de la duración real de cada voz.
 
@@ -12,9 +12,9 @@
 | 2 | Situación peligrosa / omisión | Equipo energizado, extensión en el charco sin GFCI, sin gafas ni EPP, químico sin revisar la FDS | 13,0 – 15,0 s |
 | 3 | Intervención oportuna (Yesid) | «¡Wilin, detente! No empieces todavía» + señal de ¡ALTO! | 15,0 – 20,7 s |
 | 4 | Explicación visual del peligro y el posible daño | 4 tarjetas Peligro / Posible daño con zoom y resaltado | 21,2 – 37,7 s |
-| 5 | Controles preventivos | Lista «Antes de empezar» (7 controles) + EPP + jerarquía de controles | 38,2 – 63,6 s |
-| 6 | Quien corrige comprende (Wilin) | Wilin lava de forma segura: «Cinco minutos planeando valen más que una lesión» | 63,9 – 69,3 s |
-| 7 | Mensaje de concientización | «Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura» | 70,1 – 82,6 s |
+| 5 | Controles preventivos | Lista «Antes de empezar» (7 controles; Martín corta, bloquea y verifica) + EPP + jerarquía de controles | 38,2 – 65,6 s |
+| 6 | Quien corrige comprende (Wilin) | Wilin lava de forma segura: «Cinco minutos planeando valen más que una lesión» | 65,9 – 71,3 s |
+| 7 | Mensaje de concientización | «Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura» | 72,1 – 84,6 s |
 
 ## Guion técnico por escena
 
@@ -43,24 +43,24 @@
 | **Yesid (Y3, 2.ª parte):** «Y sin gafas, el chorro te puede lanzar mugre y partículas a los ojos.» | Zoom a la cara de Wilin | Proyección de partículas y suciedad → Lesión ocular |
 | **Wilin (W3):** «Uy, y el limpiador ese... ni le leí la ficha de datos de seguridad.» | Zoom al envase con pictograma SGA | Contacto con el limpiador sin EPP → Irritación de piel y ojos |
 
-### ESC. 4 – CONTROLES ANTES DE EMPEZAR (38,2 – 53,6 s)
-- **Yesid (Y4):** «Por eso planeamos primero: hacemos el AST, cortamos la energía, bloqueamos con candado y tarjeta, y verificamos que no haya tensión.»
+### ESC. 4 – CONTROLES ANTES DE EMPEZAR (38,2 – 55,6 s)
+- **Yesid (Y4):** «Por eso planeamos primero: hacemos el AST, y Martín, nuestro electricista autorizado, corta la energía, bloquea con candado y tarjeta y verifica que no haya tensión.»
   - Lista: ✔ AST y permiso de trabajo · ✔ Corte de energía (breaker a OFF, ventilador se detiene) · ✔ Bloqueo con candado y tarjeta «PELIGRO – NO OPERAR» · ✔ Verificar ausencia de tensión (detector).
-  - Yesid opera el tablero **con guantes dieléctricos y ubicado a un costado** (AST-390, paso 6).
+  - Yesid sostiene el AST. **Martín** (electricista líder autorizado) entra en escena con rótulo «MARTÍN · Electricista líder autorizado», opera el tablero **con guantes dieléctricos y ubicado a un costado** (AST-390, paso 6), instala candado y tarjeta «Bloqueado: Martín» y verifica con el detector (0 V). Sale de escena al iniciar Y5. *(Validado por el Líder SGI: en JM esta maniobra la hace Martín.)*
 - **Yesid (Y5):** «Inspeccionamos la hidrolavadora y la extensión, usamos el GFCI lejos del agua y señalizamos el área.»
   - Lista: ✔ Inspección preoperacional de hidrolavadora y extensión · ✔ Extensión con GFCI, lejos del agua (el cable se retira del charco) · ✔ Área señalizada y despejada (conos y cinta).
 
-### ESC. 5 – ELEMENTOS DE PROTECCIÓN (54,0 – 63,6 s)
+### ESC. 5 – ELEMENTOS DE PROTECCIÓN (56,0 – 65,6 s)
 - **Imagen:** tarjeta «FDS del limpiador consultada antes de usarlo». A Wilin se le añade cada EPP con su etiqueta.
 - **Wilin (W4):** «Y yo me pongo casco, gafas, protección auditiva, guantes de nitrilo, delantal impermeable y botas de caucho.»
 - **Yesid (Y6):** «Eso. El EPP es la última barrera, no la única.» → **Pirámide «Jerarquía de controles»:** aislar la energía → GFCI → AST/permiso/señalización/FDS/inspección → EPP (última barrera).
 
-### ESC. 6 – ASÍ SÍ (63,9 – 70,1 s)
+### ESC. 6 – ASÍ SÍ (65,9 – 72,1 s)
 - **Imagen:** Wilin, con todo el EPP, lava la unidad desenergizada y bloqueada; GFCI instalado, cable fuera del agua, área señalizada. Yesid levanta el pulgar.
 - **Wilin (W5):** «Tienes razón, parce. Cinco minutos planeando valen más que una lesión.»
 - **Sonido:** motor y chorro de agua.
 
-### ESC. 7 – CIERRE (70,1 – 82,6 s)
+### ESC. 7 – CIERRE (72,1 – 84,6 s)
 - **Narradora (N2):** «Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura. La seguridad comienza antes de trabajar, con una buena planeación.»
 - **Imagen:** «Todos tenemos la responsabilidad y la autoridad para DETENER UNA ACTIVIDAD INSEGURA» (frase tomada del AST-390 de JM) → lema → logo JM → aviso: *«Material de sensibilización. No reemplaza el AST, los permisos de trabajo, los procedimientos ni las capacitaciones obligatorias. Fuentes: AST-390, FR-SGI-46, PR-SGI-25 de JM.»* Fundido a negro.
 
