@@ -309,7 +309,7 @@
     s += `<g opacity="${k1 * (1 - k2 * .0)}" transform="translate(0,${(1 - k1) * 30})">` + ICON.equis(960, 150, 0) +
       texto(960, 220, 'Todos tenemos la responsabilidad', { size: 58, fill: '#fff', weight: 900 }) +
       texto(960, 296, 'y la autoridad para', { size: 58, fill: '#fff', weight: 900 }) +
-      `<g transform="translate(960,400) scale(${1 + .04 * Math.sin(t * 5)})"><rect x="-470" y="-62" width="940" height="100" rx="20" fill="${C.rojo}"/>` + texto(0, 6, 'DETENER UNA ACTIVIDAD INSEGURA', { size: 50, fill: '#fff', weight: 900 }) + `</g></g>`;
+      `<g transform="translate(960,400) scale(${1 + .04 * Math.sin(t * 5)})"><rect x="-540" y="-62" width="1080" height="100" rx="20" fill="${C.rojo}"/>` + texto(0, 6, 'DETENER UNA ACTIVIDAD INSEGURA', { size: 50, fill: '#fff', weight: 900 }) + `</g></g>`;
     s += `<g opacity="${k2}" transform="translate(0,${(1 - k2) * 30})">` + texto(960, 560, 'La seguridad comienza antes de trabajar', { size: 54, fill: '#fff', weight: 900 }) + texto(960, 628, 'con una buena planeación', { size: 48, fill: C.naranjaClaro, weight: 800 }) + `</g>`;
     s += `<g opacity="${k3}"><rect x="700" y="690" width="520" height="140" rx="20" fill="#fff"/><image href="${window.LOGO}" x="725" y="698" width="470" height="124"/>` +
       texto(960, 900, 'Campaña de prevención SG-SST · Episodio 1', { size: 30, fill: '#9be3b0', font: 'Nunito', weight: 800 }) +

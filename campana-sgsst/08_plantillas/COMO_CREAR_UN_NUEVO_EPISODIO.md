@@ -31,6 +31,7 @@ MENSAJE FINAL: ...
 
 ## Reglas fijas de la serie
 - Duración 60–90 s. Diálogos cortos (máx. ~2 renglones de subtítulo por frase).
+- La **narradora no lleva subtítulo abajo**: el lema «La seguridad comienza antes de trabajar con una buena planeación» y el mensaje de cierre se muestran solo una vez, como título arriba (regla aplicada automáticamente por el motor).
 - Estructura de 7 pasos: actividad → omisión → intervención → peligro y daño → controles → corrección → mensaje.
 - Wilin nunca es «irresponsable»: actúa por afán, confianza o desconocimiento. Quien interviene nunca es autoritario: explica y acompaña.
 - Los controles se muestran por jerarquía y el EPP siempre se presenta como **la última barrera, no la única**.

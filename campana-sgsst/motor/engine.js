@@ -273,7 +273,9 @@
 
   // Subtítulos (siempre visibles, quemados en el video)
   function subtitulos(t, caps) {
-    const c = caps.find(c => t >= c.a && t < c.b + .25);
+    // Regla de la campaña: la NARRADORA no lleva subtítulo en pantalla, porque su texto
+    // (lema y mensaje de cierre) ya aparece como título arriba; así no se repite.
+    const c = caps.find(c => c.who !== 'NARRADORA' && t >= c.a && t < c.b + .25);
     if (!c) return '';
     const col = { WILIN: C.naranjaClaro, YESID: '#7fb2ff', NARRADORA: '#9be3b0' }[c.who] || '#fff';
     const who = c.who === 'NARRADORA' ? '' : c.who.charAt(0) + c.who.slice(1).toLowerCase() + ': ';

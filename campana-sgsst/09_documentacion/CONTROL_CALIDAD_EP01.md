@@ -7,7 +7,7 @@
 | Duración 60–90 s | ✅ 84,6 s |
 | Formato 16:9 1080p | ✅ 1920×1080, H.264, 25 fps, yuv420p, inicio rápido · **10,8 MB**, listo para enviar por WhatsApp (compatible con TV, PC y celulares) |
 | Audio | ✅ AAC 48 kHz, 128 kbps estéreo · volumen medio −19,9 dB, pico −0,5 dB (sin saturación) |
-| Subtítulos en español | ✅ Quemados en el video (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt` |
+| Subtítulos en español | ✅ Quemados en el video para los diálogos (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt`. El lema y el cierre de la narradora aparecen solo como título arriba, sin repetirse abajo |
 | Música discreta | ✅ Baja automáticamente bajo los diálogos («ducking») |
 | Efectos de sonido | ✅ Pasos, clic, motor, golpe de ALTO, zumbido eléctrico, candado, campanas de lista, chorro de agua |
 | Intro y cierre identificables | ✅ Tarjeta de campaña + logo JM al inicio; mensaje, lema, logo y aviso legal al final |
