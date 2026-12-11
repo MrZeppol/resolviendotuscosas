@@ -1,0 +1,79 @@
+1
+00:00:01,200 --> 00:00:05,061
+La seguridad comienza antes de trabajar, con una buena planeación.
+
+2
+00:00:07,661 --> 00:00:10,974
+Wilin: ¡Buenos días! Hoy toca lavar estos aires. Eso es rapidito:
+
+3
+00:00:10,974 --> 00:00:12,973
+Wilin: conecto la hidrolavadora y arranco.
+
+4
+00:00:15,173 --> 00:00:17,392
+Yesid: ¡Wilin, detente! No empieces todavía.
+
+5
+00:00:17,742 --> 00:00:20,730
+Wilin: ¿Qué pasó, hermano? Si eso es agua y jabón, nada más.
+
+6
+00:00:21,230 --> 00:00:25,945
+Yesid: Mira: el equipo sigue energizado. Agua y corriente juntas te pueden electrocutar.
+
+7
+00:00:26,295 --> 00:00:29,782
+Yesid: La extensión está en el charco y no tiene protección GFCI.
+
+8
+00:00:29,782 --> 00:00:33,931
+Yesid: Y sin gafas, el chorro te puede lanzar mugre y partículas a los ojos.
+
+9
+00:00:34,281 --> 00:00:37,737
+Wilin: Uy, y el limpiador ese... ni le leí la ficha de datos de seguridad.
+
+10
+00:00:38,237 --> 00:00:39,885
+Yesid: Por eso planeamos primero:
+
+11
+00:00:39,885 --> 00:00:42,167
+Yesid: hacemos el AST, cortamos la energía,
+
+12
+00:00:42,167 --> 00:00:46,477
+Yesid: bloqueamos con candado y tarjeta, y verificamos que no haya tensión.
+
+13
+00:00:46,827 --> 00:00:50,063
+Yesid: Inspeccionamos la hidrolavadora y la extensión,
+
+14
+00:00:50,063 --> 00:00:53,643
+Yesid: usamos el GFCI lejos del agua y señalizamos el área.
+
+15
+00:00:54,043 --> 00:00:58,025
+Wilin: Y yo me pongo casco, gafas, protección auditiva, guantes de nitrilo,
+
+16
+00:00:58,025 --> 00:01:00,309
+Wilin: delantal impermeable y botas de caucho.
+
+17
+00:01:00,659 --> 00:01:03,600
+Yesid: Eso. El EPP es la última barrera, no la única.
+
+18
+00:01:05,200 --> 00:01:09,292
+Wilin: Tienes razón, parce. Cinco minutos planeando valen más que una lesión.
+
+19
+00:01:10,693 --> 00:01:15,692
+Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura.
+
+20
+00:01:15,692 --> 00:01:19,620
+La seguridad comienza antes de trabajar, con una buena planeación.

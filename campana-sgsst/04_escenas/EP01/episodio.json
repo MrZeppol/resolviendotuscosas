@@ -1,0 +1,57 @@
+{
+  "id": "EP01",
+  "titulo": "¡Wilin, detente! No empieces todavía",
+  "actividad": "Mantenimiento y lavado de aires acondicionados con hidrolavadora",
+  "fuentes_jm": [
+    "AST-390 Mantenimiento preventivo de aires acondicionados en oficinas y SWG PS1 (act. 27/01/2026)",
+    "FR-SGI-46 Matriz de peligros, riesgos y controles - Auxiliar técnico de refrigeración",
+    "PR-SGI-25 Procedimiento de Seguridad Eléctrica v6",
+    "FR-SGI-43 Hoja de vida Hidrolavadora Karcher K2 Power Control"
+  ],
+  "voces": {
+    "NARRADORA": {"voz": "ef_dora", "velocidad": 0.95},
+    "WILIN":     {"voz": "em_santa", "velocidad": 1.04},
+    "YESID":     {"voz": "em_alex", "velocidad": 1.0}
+  },
+  "pausa_entre_lineas": 0.35,
+  "lineas": [
+    {"id": "N1", "escena": "intro", "pausa_antes": 1.2, "personaje": "NARRADORA",
+     "texto": "La seguridad comienza antes de trabajar, con una buena planeación."},
+
+    {"id": "W1", "escena": "llegada", "pausa_antes": 2.6, "personaje": "WILIN",
+     "texto": "¡Buenos días! Hoy toca lavar estos aires. Eso es rapidito: conecto la hidrolavadora y arranco."},
+
+    {"id": "Y1", "escena": "alto", "pausa_antes": 2.2, "personaje": "YESID",
+     "texto": "¡Wilin, detente! No empieces todavía."},
+    {"id": "W2", "escena": "alto", "personaje": "WILIN",
+     "texto": "¿Qué pasó, hermano? Si eso es agua y jabón, nada más."},
+
+    {"id": "Y2", "escena": "peligros", "pausa_antes": 0.5, "personaje": "YESID",
+     "texto": "Mira: el equipo sigue energizado. Agua y corriente juntas te pueden electrocutar."},
+    {"id": "Y3", "escena": "peligros", "personaje": "YESID",
+     "texto": "La extensión está en el charco y no tiene protección GFCI. Y sin gafas, el chorro te puede lanzar mugre y partículas a los ojos.",
+     "tts": "La extensión está en el charco, y no tiene protección, je, efe, ce, i. Y sin gafas, el chorro te puede lanzar mugre y partículas a los ojos."},
+    {"id": "W3", "escena": "peligros", "personaje": "WILIN",
+     "texto": "Uy, y el limpiador ese... ni le leí la ficha de datos de seguridad."},
+
+    {"id": "Y4", "escena": "controles", "pausa_antes": 0.5, "personaje": "YESID",
+     "texto": "Por eso planeamos primero: hacemos el AST, cortamos la energía, bloqueamos con candado y tarjeta, y verificamos que no haya tensión.",
+     "tts": "Por eso planeamos primero: hacemos el, a, ese, te. Cortamos la energía, bloqueamos con candado y tarjeta, y verificamos que no haya tensión."},
+    {"id": "Y5", "escena": "controles", "personaje": "YESID",
+     "texto": "Inspeccionamos la hidrolavadora y la extensión, usamos el GFCI lejos del agua y señalizamos el área.",
+     "tts": "Inspeccionamos la hidrolavadora y la extensión. Usamos el, je, efe, ce, i, lejos del agua, y señalizamos el área."},
+
+    {"id": "W4", "escena": "epp", "pausa_antes": 0.4, "personaje": "WILIN",
+     "texto": "Y yo me pongo casco, gafas, protección auditiva, guantes de nitrilo, delantal impermeable y botas de caucho."},
+    {"id": "Y6", "escena": "epp", "personaje": "YESID",
+     "texto": "Eso. El EPP es la última barrera, no la única.",
+     "tts": "Eso. El, e, pe, pe, es la última barrera, no la única."},
+
+    {"id": "W5", "escena": "correccion", "pausa_antes": 1.6, "personaje": "WILIN",
+     "texto": "Tienes razón, parce. Cinco minutos planeando valen más que una lesión."},
+
+    {"id": "N2", "escena": "cierre", "pausa_antes": 1.4, "personaje": "NARRADORA",
+     "texto": "Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura. La seguridad comienza antes de trabajar, con una buena planeación."}
+  ],
+  "cola_final": 3.0
+}

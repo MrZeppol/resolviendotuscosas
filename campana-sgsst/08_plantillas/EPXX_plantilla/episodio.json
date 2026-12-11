@@ -1,0 +1,28 @@
+{
+  "id": "EP02",
+  "titulo": "TÍTULO DEL EPISODIO (frase corta y llamativa)",
+  "actividad": "Actividad laboral real de JM",
+  "fuentes_jm": ["AST-xxx ...", "FR-SGI-46 Matriz del cargo ...", "Procedimiento PR-SGI-xx ..."],
+  "voces": {
+    "NARRADORA": {"voz": "ef_dora", "velocidad": 0.95},
+    "WILIN":     {"voz": "em_santa", "velocidad": 1.04},
+    "YESID":     {"voz": "em_alex", "velocidad": 1.0}
+  },
+  "pausa_entre_lineas": 0.35,
+  "lineas": [
+    {"id": "N1", "escena": "intro", "pausa_antes": 1.2, "personaje": "NARRADORA", "texto": "La seguridad comienza antes de trabajar, con una buena planeación."},
+    {"id": "W1", "escena": "llegada", "pausa_antes": 2.6, "personaje": "WILIN", "texto": "(1) Presentación de la actividad."},
+    {"id": "Y1", "escena": "alto", "pausa_antes": 2.2, "personaje": "YESID", "texto": "(3) Intervención oportuna."},
+    {"id": "W2", "escena": "alto", "personaje": "WILIN", "texto": "Reacción natural."},
+    {"id": "Y2", "escena": "peligros", "pausa_antes": 0.5, "personaje": "YESID", "texto": "(4) Peligro 1 y posible daño."},
+    {"id": "Y3", "escena": "peligros", "personaje": "YESID", "texto": "(4) Peligro 2 y 3.", "tts": "Escribir aquí las siglas de forma fonética, por ejemplo: a, ese, te."},
+    {"id": "W3", "escena": "peligros", "personaje": "WILIN", "texto": "(4) Peligro 4."},
+    {"id": "Y4", "escena": "controles", "pausa_antes": 0.5, "personaje": "YESID", "texto": "(5) Controles 1 a 4."},
+    {"id": "Y5", "escena": "controles", "personaje": "YESID", "texto": "(5) Controles 5 a 7."},
+    {"id": "W4", "escena": "epp", "pausa_antes": 0.4, "personaje": "WILIN", "texto": "(5) EPP según el AST."},
+    {"id": "Y6", "escena": "epp", "personaje": "YESID", "texto": "Eso. El EPP es la última barrera, no la única."},
+    {"id": "W5", "escena": "correccion", "pausa_antes": 1.6, "personaje": "WILIN", "texto": "(6) Comprende la importancia de prevenir."},
+    {"id": "N2", "escena": "cierre", "pausa_antes": 1.4, "personaje": "NARRADORA", "texto": "(7) Mensaje de cierre. La seguridad comienza antes de trabajar, con una buena planeación."}
+  ],
+  "cola_final": 3.0
+}

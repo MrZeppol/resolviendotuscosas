@@ -1,0 +1,35 @@
+# Control de calidad – EP01 «¡Wilin, detente! No empieces todavía»
+*Revisión: 11/12/2026 · Archivo: `07_videos_finales/EP01_FINAL_1080p.mp4`*
+
+## A. Técnico / audiovisual
+| Verificación | Resultado |
+|---|---|
+| Duración 60–90 s | ✅ 82,6 s |
+| Formato 16:9 1080p | ✅ 1920×1080, H.264, 25 fps, yuv420p (compatible con TV, PC y celulares) |
+| Audio | ✅ AAC 48 kHz, 192 kbps estéreo · volumen medio −19,9 dB, pico −0,5 dB (sin saturación) |
+| Subtítulos en español | ✅ Quemados en el video (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt` + versión MP4 con pista de subtítulos activable |
+| Música discreta | ✅ Baja automáticamente bajo los diálogos («ducking») |
+| Efectos de sonido | ✅ Pasos, clic, motor, golpe de ALTO, zumbido eléctrico, candado, campanas de lista, chorro de agua |
+| Intro y cierre identificables | ✅ Tarjeta de campaña + logo JM al inicio; mensaje, lema, logo y aviso legal al final |
+| Consistencia de personajes | ✅ Mismo modelo en todos los cuadros (definido una sola vez en el motor) |
+| Lip-sync | ✅ Boca sincronizada con la intensidad de cada voz |
+| Textos legibles | ✅ Revisados 25 cuadros: sin textos cortados ni superpuestos (se corrigieron: subtítulo sobre la tarjeta de la intro, rótulos sobre el charco, tarjeta FDS sobre etiqueta de casco, etiqueta «Botas de caucho» oculta, franja negra al hacer zoom, pantalón bajo las botas, chorro de agua apuntando al tablero) |
+| Escucha humana del audio | ⚠️ **Pendiente**: no puedo escuchar el audio; verifiqué niveles y duración, pero la pronunciación de cada línea debe confirmarla una persona |
+
+## B. Contenido preventivo (SG-SST)
+| Verificación | Resultado |
+|---|---|
+| Estructura de 7 pasos | ✅ Ver tabla en `02_guiones/EP01_guion_tecnico.md` |
+| Peligros tomados de documentos de JM | ✅ AST-390, FR-SGI-46 (Aux. refrigeración), PR-SGI-25 |
+| Controles por jerarquía, no solo EPP | ✅ Aislamiento de energía → GFCI → AST/permiso/señalización/FDS/inspección → EPP («última barrera, no la única») |
+| EPP coincide con el AST-390 | ✅ Casco, gafas, protección auditiva, guantes de nitrilo, delantal impermeable, botas de caucho; guantes dieléctricos al maniobrar el breaker |
+| Maniobra del breaker | ✅ Con guantes dieléctricos y desde un costado del tablero (AST-390 paso 6) |
+| No se inventaron requisitos legales | ✅ Solo se citan normas generales; las específicas se marcan «confirmar en FR-SGI-45» |
+| Wilin no es irresponsable / Yesid no es autoritario | ✅ Wilin actúa por afán y confianza; Yesid detiene, explica y acompaña |
+| Aviso de que es sensibilización | ✅ En el cierre del video |
+| Validación del Líder SGI | ⚠️ **Pendiente** – ver puntos de la sección 5 de `02_guiones/EP01_analisis_tecnico_SST.md` |
+
+## C. Limitaciones conocidas
+- Estilo 2.5D vectorial (no 3D semirrealista).
+- Voces en español neutro, no colombiano.
+- Lip-sync por intensidad de audio, no por fonemas.
