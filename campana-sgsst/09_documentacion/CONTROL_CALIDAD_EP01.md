@@ -1,13 +1,13 @@
 # Control de calidad – EP01 «¡Wilin, detente! No empieces todavía»
-*Revisión v2: 11/12/2026 (aplica validaciones del Líder SGI) · Archivo: `07_videos_finales/EP01_FINAL_1080p.mp4`*
+*Revisión v2: 11/12/2026 (aplica validaciones del Líder SGI) · Archivo: `07_videos_finales/EP01_FINAL_WhatsApp.mp4` (único video final)*
 
 ## A. Técnico / audiovisual
 | Verificación | Resultado |
 |---|---|
 | Duración 60–90 s | ✅ 84,6 s |
-| Formato 16:9 1080p | ✅ 1920×1080, H.264, 25 fps, yuv420p (compatible con TV, PC y celulares) |
-| Audio | ✅ AAC 48 kHz, 192 kbps estéreo · volumen medio −19,9 dB, pico −0,5 dB (sin saturación) |
-| Subtítulos en español | ✅ Quemados en el video (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt` + versión MP4 con pista de subtítulos activable |
+| Formato 16:9 1080p | ✅ 1920×1080, H.264, 25 fps, yuv420p, inicio rápido · **10,8 MB**, listo para enviar por WhatsApp (compatible con TV, PC y celulares) |
+| Audio | ✅ AAC 48 kHz, 128 kbps estéreo · volumen medio −19,9 dB, pico −0,5 dB (sin saturación) |
+| Subtítulos en español | ✅ Quemados en el video (visibles en cualquier reproductor) + archivo `EP01_subtitulos_es.srt` |
 | Música discreta | ✅ Baja automáticamente bajo los diálogos («ducking») |
 | Efectos de sonido | ✅ Pasos, clic, motor, golpe de ALTO, zumbido eléctrico, candado, campanas de lista, chorro de agua |
 | Intro y cierre identificables | ✅ Tarjeta de campaña + logo JM al inicio; mensaje, lema, logo y aviso legal al final |

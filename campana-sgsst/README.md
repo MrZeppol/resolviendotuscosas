@@ -4,8 +4,8 @@
 Serie de videos cortos (60–90 s) de prevención de accidentes y enfermedades laborales, con personajes recurrentes del equipo JM.
 
 ### ▶ Para ver el Episodio 1
-- **Video final:** `07_videos_finales/EP01_FINAL_1080p.mp4` (82,6 s, 1080p, subtítulos visibles)
-- Versión con pista de subtítulos activable: `07_videos_finales/EP01_FINAL_1080p_con_pista_subtitulos.mp4`
+- **Video final (único, listo para WhatsApp):** `07_videos_finales/EP01_FINAL_WhatsApp.mp4` (84,6 s, 1080p, ~10,8 MB, subtítulos visibles)
+- Cada episodio genera **un solo video**: liviano, en 1080p y compatible con WhatsApp, celulares, PC y TV. Las versiones anteriores quedan en `07_videos_finales/respaldos/` (no se comparten).
 - Subtítulos sueltos: `07_videos_finales/EP01_subtitulos_es.srt`
 
 ### 📁 Organización
