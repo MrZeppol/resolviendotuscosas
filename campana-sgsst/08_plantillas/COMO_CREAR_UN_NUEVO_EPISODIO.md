@@ -38,3 +38,7 @@ MENSAJE FINAL: ...
 - Los controles se muestran por jerarquía y el EPP siempre se presenta como **la última barrera, no la única**.
 - Siempre cerrar con el aviso: «Material de sensibilización. No reemplaza el AST, los permisos de trabajo, los procedimientos ni las capacitaciones obligatorias.»
 - No cambiar la apariencia de los personajes (ver `01_personajes/GUIA_CONSISTENCIA_PERSONAJES.md`).
+
+## Textos que no se salen de su recuadro
+- El motor ajusta automáticamente los textos que se pasan **un poco** (hasta 25 %) de su recuadro (`JM.ajustarTextos`).
+- Antes de producir, revisa: `node motor/revisar_textos.mjs EP0X 0.25`. Si aparece alguna línea «sale de caja», agranda el recuadro o acorta el texto en `escenas.js`. Las líneas «fuera de pantalla» suelen ser solo escenografía que la cámara recorta (normal), pero conviene mirarlas.

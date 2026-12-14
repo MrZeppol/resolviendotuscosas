@@ -26,3 +26,6 @@
 | No se inventaron requisitos | ✅ La forma de probar el medidor no se detalla; el arco se presenta como «Así podría pasar» |
 | Yesid no es irresponsable / Martín no es autoritario | ✅ Yesid actúa por confianza («Me confié»); Martín detiene, explica y hace el trabajo con él |
 | Validación del Líder SGI | ⚠️ Pendiente ver la v1 – puntos en la sección 5 de `02_guiones/EP02_analisis_tecnico_SST.md` |
+
+## Corrección v1.1 (14/12/2026) – textos que se salían de su recuadro
+Solicitada por el Líder SGI. Se agrandaron los recuadros del título del episodio (intro), del rótulo «Conexionado en cubículos · SWG480», de la tarjeta «PELIGRO – NO OPERAR – Bloqueado: Martín» y del parche «ARC 40 cal/cm²», y se ajustó «PRUEBA OK» en el multímetro. El motor ahora reduce automáticamente cualquier texto que se pase un poco de su caja, y `motor/revisar_textos.mjs` revisa el video completo cada 0,25 s: **0 textos fuera de su recuadro**. Se aplicó lo mismo al EP01 (título de la intro, ON/OFF del tablero, etiqueta del limpiador y tarjeta de bloqueo). Videos anteriores guardados en `07_videos_finales/respaldos/`.

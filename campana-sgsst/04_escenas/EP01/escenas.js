@@ -90,9 +90,9 @@
   function tablero(t, st) {
     // st: {on, bloqueo (0..1), tester (0..1), alerta (0..1)}
     const T = TAB; let s = '';
-    if (st.alerta > 0) s += `<rect x="${T.x - 18}" y="${T.y - 18}" width="${T.w + 36}" height="${T.h + 36}" rx="18" fill="${C.rojo}" opacity="${.35 * st.alerta * (0.6 + .4 * Math.sin(t * 12))}"/>`;
-    s += `<rect x="${T.x}" y="${T.y}" width="${T.w}" height="${T.h}" rx="8" fill="#7f8a94" stroke="#4d565e" stroke-width="3" filter="url(#fSombra)"/>`;
-    s += `<rect x="${T.x + 8}" y="${T.y + 8}" width="${T.w - 16}" height="${T.h - 16}" rx="5" fill="#8f9aa4"/>`;
+    if (st.alerta > 0) s += `<rect x="${T.x - 18}" y="${T.y - 18}" width="${T.w + 52}" height="${T.h + 36}" rx="18" fill="${C.rojo}" opacity="${.35 * st.alerta * (0.6 + .4 * Math.sin(t * 12))}"/>`;
+    s += `<rect x="${T.x}" y="${T.y}" width="${T.w + 16}" height="${T.h}" rx="8" fill="#7f8a94" stroke="#4d565e" stroke-width="3" filter="url(#fSombra)"/>`;
+    s += `<rect x="${T.x + 8}" y="${T.y + 8}" width="${T.w}" height="${T.h - 16}" rx="5" fill="#8f9aa4"/>`;
     // señal de riesgo eléctrico
     s += ICON.rayo(T.x + T.w / 2, T.y + 34, .55);
     // breaker
@@ -100,12 +100,12 @@
     s += `<rect x="${bx - 20}" y="${by - 30}" width="40" height="60" rx="5" fill="#2b2f33"/>`;
     const ly = st.on ? by - 16 : by + 16;
     s += `<rect x="${bx - 12}" y="${ly - 10}" width="24" height="20" rx="3" fill="${st.on ? C.rojo : '#e8e8e8'}"/>`;
-    s += `<text x="${bx + 30}" y="${by - 16}" font-family="Montserrat" font-weight="800" font-size="13" fill="#fff">ON</text><text x="${bx + 30}" y="${by + 22}" font-family="Montserrat" font-weight="800" font-size="13" fill="#fff">OFF</text>`;
+    s += `<text x="${bx + 30}" y="${by - 16}" font-family="Montserrat" font-weight="800" font-size="12" fill="#fff">ON</text><text x="${bx + 30}" y="${by + 22}" font-family="Montserrat" font-weight="800" font-size="12" fill="#fff">OFF</text>`;
     // candado y tarjeta
     if (st.bloqueo > 0) {
       const k = back(st.bloqueo);
       s += `<g transform="translate(${bx},${by + 34}) scale(${k})"><path d="M-12,0 L-12,-14 A12,12 0 0 1 12,-14 L12,0" stroke="#bfc4c9" stroke-width="5" fill="none"/><rect x="-17" y="-2" width="34" height="28" rx="5" fill="${C.rojo}"/><circle cx="0" cy="10" r="4" fill="#600"/></g>`;
-      s += `<g transform="translate(${bx + 10},${by + 60}) rotate(${-8 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,12" stroke="#333" stroke-width="2"/><rect x="-34" y="12" width="68" height="92" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-34" y="12" width="68" height="24" rx="6" fill="${C.rojo}"/><text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#fff">PELIGRO</text><text x="0" y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="72" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" fill="#444">Bloqueado: Martín</text></g>`;
+      s += `<g transform="translate(${bx + 10},${by + 60}) rotate(${-8 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,12" stroke="#333" stroke-width="2"/><rect x="-44" y="12" width="88" height="92" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-44" y="12" width="88" height="24" rx="6" fill="${C.rojo}"/><text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#fff">PELIGRO</text><text x="0" y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="72" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" fill="#444">Bloqueado: Martín</text></g>`;
     }
     // detector de tensión
     if (st.tester > 0) {
@@ -149,8 +149,8 @@
   }
 
   function quimico(x, y, k = 1) {
-    return `<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="4" rx="34" ry="8" fill="rgba(0,0,0,.25)"/><path d="M-26,0 L-26,-90 Q-26,-104 -10,-106 L-10,-126 L14,-126 L14,-106 Q26,-104 26,-90 L26,0 Z" fill="#2f9ad6" stroke="#1d6c99" stroke-width="3"/><path d="M-10,-126 L-10,-146 L30,-146 L40,-136 L14,-132 L14,-126 Z" fill="#fff" stroke="#555" stroke-width="2"/><rect x="-21" y="-82" width="42" height="56" rx="4" fill="#fff"/>` +
-      `<text x="0" y="-70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="8" fill="#111">LIMPIADOR</text><text x="0" y="-61" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="8" fill="#111">SERPENTÍN</text>` + ICON.rombo(0, -40, .32) + `</g>`;
+    return `<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="4" rx="34" ry="8" fill="rgba(0,0,0,.25)"/><path d="M-26,0 L-26,-90 Q-26,-104 -10,-106 L-10,-126 L14,-126 L14,-106 Q26,-104 26,-90 L26,0 Z" fill="#2f9ad6" stroke="#1d6c99" stroke-width="3"/><path d="M-10,-126 L-10,-146 L30,-146 L40,-136 L14,-132 L14,-126 Z" fill="#fff" stroke="#555" stroke-width="2"/><rect x="-24" y="-82" width="48" height="56" rx="4" fill="#fff"/>` +
+      `<text x="0" y="-70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="7" fill="#111">LIMPIADOR</text><text x="0" y="-61" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="7" fill="#111">SERPENTÍN</text>` + ICON.rombo(0, -40, .32) + `</g>`;
   }
 
   function senalizacion(k) {
@@ -295,7 +295,7 @@
     s += `<g opacity="${k2}" transform="translate(960,370) scale(${.6 + .4 * back(seg(t, .7, 1.4))})"><path d="M-110,20 Q-104,-110 0,-118 Q104,-110 110,20 Z" fill="${C.cascoBlanco}" stroke="#c7c9c4" stroke-width="4"/><path d="M-140,20 L140,20 Q146,42 120,42 L-120,42 Q-146,42 -140,20 Z" fill="${C.cascoBlanco}" stroke="#c7c9c4" stroke-width="4"/><text x="0" y="-18" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" fill="${C.naranjaJM}">JM</text>` + ICON.check(96, -84, 1.5) + `</g>`;
     s += `<g opacity="${k2}" transform="translate(0,${(1 - k2) * 30})">` + texto(960, 530, 'La seguridad comienza antes de trabajar', { size: 66, fill: '#fff', weight: 900 }) +
       texto(960, 606, 'con una buena planeación', { size: 58, fill: C.naranjaClaro, weight: 800 }) + `</g>`;
-    s += `<g opacity="${k3}" transform="translate(960,${720 + (1 - k3) * 30})"><rect x="-430" y="-46" width="860" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>` +
+    s += `<g opacity="${k3}" transform="translate(960,${720 + (1 - k3) * 30})"><rect x="-560" y="-46" width="1120" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>` +
       texto(0, 0, 'EPISODIO 1', { size: 30, fill: '#9be3b0', weight: 800, attr: 'letter-spacing="6"' }) + texto(0, 66, '«¡Wilin, detente! No empieces todavía»', { size: 46, fill: '#fff', weight: 900 }) + `</g>`;
     return s;
   }

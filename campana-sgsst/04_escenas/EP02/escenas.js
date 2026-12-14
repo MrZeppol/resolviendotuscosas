@@ -96,7 +96,7 @@
     if (st.bloqueo > 0) {   // candado y tarjeta de NO OPERAR en la manija
       const k = back(clamp(st.bloqueo)), hx = mx, hy = my + 48;
       s += `<g transform="translate(${hx},${hy}) scale(${k})"><path d="M-10,0 L-10,-12 A10,10 0 0 1 10,-12 L10,0" stroke="#bfc4c9" stroke-width="5" fill="none"/><rect x="-15" y="-2" width="30" height="25" rx="5" fill="${C.rojo}"/><circle cx="0" cy="9" r="3.5" fill="#600"/></g>`;
-      s += `<g transform="translate(${hx + 6},${hy + 22}) rotate(${-6 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,10" stroke="#333" stroke-width="2"/><rect x="-32" y="10" width="64" height="86" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-32" y="10" width="64" height="22" rx="6" fill="${C.rojo}"/><text x="0" y="26" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="11" fill="#fff">PELIGRO</text><text x="0" y="50" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="65" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="86" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="8.5" fill="#444">Bloqueado: Martín</text></g>`;
+      s += `<g transform="translate(${hx + 6},${hy + 22}) rotate(${-6 + Math.sin(t * 2) * 3}) scale(${k})"><path d="M0,0 L0,10" stroke="#333" stroke-width="2"/><rect x="-42" y="10" width="84" height="86" rx="6" fill="#fff" stroke="${C.rojo}" stroke-width="4"/><rect x="-42" y="10" width="84" height="22" rx="6" fill="${C.rojo}"/><text x="0" y="26" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="11" fill="#fff">PELIGRO</text><text x="0" y="50" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">NO</text><text x="0" y="65" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="11" fill="#111">OPERAR</text><text x="0" y="86" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="7.5" fill="#444">Bloqueado: Martín</text></g>`;
     }
     s += `</g>`;
     return s;
@@ -127,7 +127,7 @@
     // fase: 0 = probar, 1 = verificar, 2 = probar de nuevo
     const disp = fase === 1 ? '0.0 V' : 'PRUEBA OK';
     return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#fSombra)"><rect x="-38" y="-70" width="76" height="130" rx="12" fill="#ffc928" stroke="#333" stroke-width="3"/><rect x="-30" y="-58" width="60" height="38" rx="4" fill="#173b20"/>` +
-      `<text x="0" y="-32" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${fase === 1 ? 17 : 9.5}" fill="#5dff8a">${disp}</text><circle cx="0" cy="14" r="16" fill="#333"/><circle cx="0" cy="14" r="5" fill="#888"/></g>`;
+      `<text x="0" y="-32" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${fase === 1 ? 17 : 8.5}" fill="#5dff8a">${disp}</text><circle cx="0" cy="14" r="16" fill="#333"/><circle cx="0" cy="14" r="5" fill="#888"/></g>`;
   }
 
   function pasos3(t, a, ts) {
@@ -168,7 +168,7 @@
   function rotulo(t, a, b, titulo, sub, color = C.verdeJM, x0 = 40, y0 = 130) {
     const o = win(t, a, b, .35, .35); if (o <= 0) return '';
     const dx = (1 - easeOut(seg(t, a, a + .5))) * (x0 > 600 ? 500 : -500);
-    return `<g opacity="${o}" transform="translate(${x0 + dx},${y0})"><rect width="820" height="120" rx="16" fill="rgba(13,22,34,.88)"/><rect width="14" height="120" rx="6" fill="${color}"/>` +
+    return `<g opacity="${o}" transform="translate(${x0 + dx},${y0})"><rect width="900" height="120" rx="16" fill="rgba(13,22,34,.88)"/><rect width="14" height="120" rx="6" fill="${color}"/>` +
       texto(40, 52, titulo, { size: 40, fill: '#fff', anchor: 'start', weight: 900 }) + texto(40, 96, sub, { size: 28, fill: '#cfe7d7', anchor: 'start', font: 'Nunito', weight: 700 }) + `</g>`;
   }
 
@@ -240,7 +240,7 @@
     s += `<g opacity="${k2}" transform="translate(960,370) scale(${.6 + .4 * back(seg(t, .7, 1.4))})"><path d="M-110,20 Q-104,-110 0,-118 Q104,-110 110,20 Z" fill="${C.cascoBlanco}" stroke="#c7c9c4" stroke-width="4"/><path d="M-140,20 L140,20 Q146,42 120,42 L-120,42 Q-146,42 -140,20 Z" fill="${C.cascoBlanco}" stroke="#c7c9c4" stroke-width="4"/><text x="0" y="-18" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" fill="${C.naranjaJM}">JM</text>` + ICON.check(96, -84, 1.5) + `</g>`;
     s += `<g opacity="${k2}" transform="translate(0,${(1 - k2) * 30})">` + texto(960, 530, 'La seguridad comienza antes de trabajar', { size: 66, fill: '#fff', weight: 900 }) +
       texto(960, 606, 'con una buena planeación', { size: 58, fill: C.naranjaClaro, weight: 800 }) + `</g>`;
-    s += `<g opacity="${k3}" transform="translate(960,${720 + (1 - k3) * 30})"><rect x="-430" y="-46" width="860" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>` +
+    s += `<g opacity="${k3}" transform="translate(960,${720 + (1 - k3) * 30})"><rect x="-560" y="-46" width="1120" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>` +
       texto(0, 0, 'EPISODIO 2', { size: 30, fill: '#9be3b0', weight: 800, attr: 'letter-spacing="6"' }) + texto(0, 66, '«¡En OFF no basta! Verifica antes de tocar»', { size: 46, fill: '#fff', weight: 900 }) + `</g>`;
     return s;
   }

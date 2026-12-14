@@ -33,3 +33,6 @@
 - Estilo 2.5D vectorial (no 3D semirrealista).
 - Voces en español neutro, no colombiano.
 - Lip-sync por intensidad de audio, no por fonemas.
+
+## Corrección (14/12/2026) – textos que se salían de su recuadro
+Se agrandaron la caja del título de la intro, el tablero (ON/OFF), la etiqueta del limpiador de serpentín y la tarjeta de bloqueo. Revisión con `motor/revisar_textos.mjs`: 0 textos fuera de su recuadro. Video anterior en `07_videos_finales/respaldos/`.

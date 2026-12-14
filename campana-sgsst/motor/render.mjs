@@ -23,7 +23,7 @@ await page.goto('file://' + path.join(ROOT, 'motor/player.html'));
 await page.addScriptTag({ content: `window.TL=${JSON.stringify(TL)};window.LOGO=${JSON.stringify(logo)};` });
 await page.addScriptTag({ path: path.join(epDir, 'escenas.js') });
 await page.evaluate(() => document.fonts.ready);
-const draw = t => page.evaluate(t => { document.getElementById('v').innerHTML = window.ESCENA(t, window.TL); }, t);
+const draw = t => page.evaluate(t => { const v = document.getElementById('v'); v.innerHTML = window.ESCENA(t, window.TL); if (window.JM && window.JM.ajustarTextos) window.JM.ajustarTextos(v); }, t);
 
 const prev = opt('--preview');
 if (prev) {

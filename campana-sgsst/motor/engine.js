@@ -247,7 +247,7 @@
       s += `<path d="M0,-372 L0,-130" stroke="${C.trajeArcoOsc}" stroke-width="5"/>`;
       s += `<path d="M-26,-390 L0,-366 L26,-390" stroke="${C.trajeArcoOsc}" stroke-width="8" fill="none"/>`;
       s += `<path d="M${-tw},-290 L${tw},-290 M${-bwid * 1.1},-170 L${bwid * 1.1},-170" stroke="#d7dde3" stroke-width="12"/>`;
-      s += `<rect x="${tw * .12}" y="-356" width="48" height="26" rx="4" fill="#fff"/><text x="${tw * .12 + 24}" y="-344" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="9" fill="${C.texto}">ARC</text><text x="${tw * .12 + 24}" y="-334" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="7.5" fill="${C.texto}">40 cal/cm²</text>`;
+      s += `<rect x="${tw * .12}" y="-356" width="52" height="26" rx="4" fill="#fff"/><text x="${tw * .12 + 26}" y="-344" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="9" fill="${C.texto}">ARC</text><text x="${tw * .12 + 26}" y="-334" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="7.5" fill="${C.texto}">40 cal/cm²</text>`;
       s += `<rect x="-52" y="-350" width="48" height="18" rx="3" fill="#fff" opacity=".95"/><text x="-28" y="-336.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10" fill="${C.texto}">${P.nombre}</text>`;
     }
     // brazos
@@ -330,5 +330,36 @@
   const hablando = (p, t, TL) => TL.lineas.some(l => l.personaje === p && t >= l.start && t < l.end);
   const parpadeo = (t, seed) => { const per = 3.1 + seed, ph = (t + seed * 1.7) % per; return ph < .13 ? Math.sin(ph / .13 * Math.PI) : 0; };
 
-  G.JM = { clamp, lerp, seg, ease, easeOut, back, win, rad, esc, pt, C, PERSONAJES, trabajador, texto, tarjeta, ICON, subtitulos, bocaDe, hablando, parpadeo };
+
+  // Red de seguridad: ningún texto se sale de su recuadro. Se ejecuta después de dibujar cada cuadro.
+  // Si un texto es más ancho que el rectángulo que lo contiene (o que la pantalla), se reduce su tamaño de letra.
+  function ajustarTextos(raiz) {
+    const M = 6;
+    for (const tx of raiz.querySelectorAll('text')) {
+      if (!tx.textContent.trim()) continue;
+      let bb; try { bb = tx.getBBox(); } catch (e) { continue; }
+      if (!bb.width) continue;
+      let lim = null, s = tx.previousElementSibling;
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      while (s) {
+        if (s.tagName === 'rect') {
+          const r = s.getBBox();
+          if (r.width > 30 && cx > r.x && cx < r.x + r.width && cy > r.y - 10 && cy < r.y + r.height + 10) { lim = r; break; }
+        }
+        s = s.previousElementSibling;
+      }
+      if (!lim) continue;
+      const anc = tx.getAttribute('text-anchor') || 'start', x0 = +tx.getAttribute('x') || 0;
+      const disp = anc === 'middle' ? 2 * Math.min(x0 - lim.x, lim.x + lim.width - x0) : anc === 'end' ? x0 - lim.x : lim.x + lim.width - x0;
+      const libre = disp - 2 * M;
+      // Solo corrige desbordes pequeños (hasta 25 %); uno mayor indica que el rectángulo es un fondo, no la caja del texto.
+      if (bb.width > libre && libre > 0 && libre / bb.width >= .75) {
+        const fs = parseFloat(tx.getAttribute('font-size') || getComputedStyle(tx).fontSize);
+        tx.setAttribute('font-size', (fs * libre / bb.width).toFixed(2));
+        for (const sp of tx.querySelectorAll('tspan[font-size]')) sp.setAttribute('font-size', (parseFloat(sp.getAttribute('font-size')) * libre / bb.width).toFixed(2));
+      }
+    }
+  }
+
+  G.JM = { clamp, lerp, seg, ease, easeOut, back, win, rad, esc, pt, C, PERSONAJES, trabajador, texto, tarjeta, ICON, subtitulos, bocaDe, hablando, parpadeo, ajustarTextos };
 })(typeof window !== 'undefined' ? window : globalThis);
