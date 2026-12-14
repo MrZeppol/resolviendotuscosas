@@ -23,7 +23,7 @@ Los personajes **no se dibujan de nuevo en cada episodio**: están definidos una
 | Personaje | Cargo | Diseño provisional | Pendiente |
 |---|---|---|---|
 | JULIO CÉSAR | Maestro de construcción / ayudante | Piel oscura, cabello y bigote canosos, robusto. **Casco BLANCO** | Foto o descripción real, voz |
-| MARTÍN | Gerente · electricista líder autorizado por SierraCol | Barba corta, complexión media. **Casco BLANCO** (se distingue por la barba). En EP01 hace el corte, bloqueo y verificación de tensión con guantes dieléctricos | Foto o descripción real de su apariencia, voz |
+| MARTÍN | Gerente · electricista líder autorizado por SierraCol | Barba corta, complexión media. **Casco BLANCO** (se distingue por la barba). En EP01 hace el corte, bloqueo y verificación de tensión con guantes dieléctricos. En EP02 es protagonista: traje contra arco **azul** con careta, etiqueta «ARC 40 cal/cm²», guantes dieléctricos amarillos y botas dieléctricas. **Voz provisional:** em_santa con tono 0,9 (más grave que Wilin) | Foto o descripción real de su apariencia; voz definitiva |
 | KRISS | Apoyo administrativo (oficina) | Cabello largo. **Casco VERDE** cuando sale a campo; su labor es principalmente de oficina en JM | Vestuario de oficina real, voz femenina, matriz «Aux. Administrativa» |
 | ELKIN | Líder SGI | Cabello corto, sin vello facial. **Casco BLANCO** | Foto o descripción real, voz |
 

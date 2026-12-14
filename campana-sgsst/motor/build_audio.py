@@ -217,6 +217,13 @@ def main(ep_dir):
             s = trim_silence(np.asarray(s, dtype=np.float32))
             s = s / (np.abs(s).max() + 1e-9) * 0.85
             write_wav(path, s, sr)
+            tono = vcfg.get("tono", 1.0)
+            if abs(tono - 1.0) > 1e-3:   # cambio de tono (voz más grave/aguda) sin cambiar la duración
+                import subprocess
+                tmp = path + ".tmp.wav"
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
+                                f"asetrate={SR}*{tono},aresample={SR},atempo={1/tono:.5f}", "-ac", "2", tmp], check=True)
+                os.replace(tmp, path)
         x = read_wav_mono(path)
         t += ln.get("pausa_antes", ep.get("pausa_entre_lineas", 0.35))
         dur = len(x) / SR
@@ -241,7 +248,8 @@ def main(ep_dir):
         tot = sum(len(c) for c in chunks); a = ln["start"]
         for c in chunks:
             b = a + ln["dur"] * len(c) / tot
-            who = "" if ln["personaje"] == "NARRADORA" else f"{ln['personaje'].title()}: "
+            nombre = ep["voces"].get(ln["personaje"], {}).get("nombre", ln["personaje"].title())
+            who = "" if ln["personaje"] == "NARRADORA" else f"{nombre}: "
             srt.append(f"{k}\n{srt_time(a)} --> {srt_time(b)}\n{who}{c}\n"); k += 1; a = b
     out_dir = os.path.join(ROOT, "07_videos_finales"); os.makedirs(out_dir, exist_ok=True)
     srt_path = os.path.join(out_dir, f"{eid}_subtitulos_es.srt")
@@ -264,8 +272,22 @@ def main(ep_dir):
         x = read_wav_mono(os.path.join(ROOT, ln["wav"])); i = int(ln["start"] * SR)
         voice[i:i + len(x)] += x[: N - i]
     S = timeline["escenas"]
-    mood = [(S["alto"]["start"] - 0.2, S["alto"]["start"] + 1.6, "silencio"),
-            (S["alto"]["start"] + 1.6, S["controles"]["start"] - 0.3, "tenso")]
+
+    def ref(r):
+        """Momento del episodio: {"linea": id, "frac": 0..1, "offset": s} o {"escena": nombre, "borde": "start|end", "offset": s}."""
+        if "linea" in r:
+            ln = L[r["linea"]]; base = ln["start"] + ln["dur"] * r.get("frac", 0)
+        elif "escena" in r:
+            base = S[r["escena"]][r.get("borde", "start")]
+        else:
+            base = r.get("t", 0)
+        return base + r.get("offset", 0)
+
+    if "musica" in ep:
+        mood = [(ref(m["desde"]), ref(m["hasta"]), m["modo"]) for m in ep["musica"]]
+    else:
+        mood = [(S["alto"]["start"] - 0.2, S["alto"]["start"] + 1.6, "silencio"),
+                (S["alto"]["start"] + 1.6, S["controles"]["start"] - 0.3, "tenso")]
     mus = music(total, mood)
     # ducking: baja la música cuando hay voz
     venv = lp_fast(np.abs(voice), int(0.25 * SR))
@@ -278,6 +300,28 @@ def main(ep_dir):
         s = sfx(name) * gain; i = int(max(0, at) * SR)
         fx[i:i + len(s)] += s[: N - i]
     sc = S
+    if "efectos" in ep:
+        put("whoosh", 0.2); put("swell", 0.0, 0.6)
+        for e in ep["efectos"]:
+            put(e["sfx"], ref(e), e.get("gain", 1.0))
+        cierre = [ln for ln in lines if ln["personaje"] == "NARRADORA"][-1]
+        put("whoosh", cierre["start"] - 1.0, 0.7); put("swell", total - 3.5, 0.7)
+    else:
+        efectos_ep01(put, L, sc, total)
+    mix = voice * 1.0 + mus * 0.55 + fx * 0.55
+    mix = mix / max(1.0, np.abs(mix).max() / 0.95)
+    adir = os.path.join(ROOT, "05_audio");
+    for d in ("musica", "sfx"): os.makedirs(os.path.join(adir, d), exist_ok=True)
+    write_wav(os.path.join(adir, "musica", f"{eid}_musica.wav"), mus * 0.55)
+    write_wav(os.path.join(adir, "sfx", f"{eid}_efectos.wav"), fx * 0.55)
+    write_wav(os.path.join(adir, f"{eid}_mezcla_final.wav"), mix)
+    print(f"OK {eid}: duración {total:.2f}s, {len(lines)} líneas")
+    for ln in lines:
+        print(f"  {ln['id']:3} {ln['personaje']:9} {ln['start']:6.2f}-{ln['end']:6.2f}")
+
+
+def efectos_ep01(put, L, sc, total):
+    """Efectos del EP01 (antes de que los efectos se definieran en el episodio.json)."""
     put("whoosh", 0.2); put("swell", 0.0, 0.6)
     put("whoosh", sc["llegada"]["start"] - 2.4, 0.7)
     put("pasos", sc["llegada"]["start"] - 2.2, 0.8)
@@ -300,15 +344,6 @@ def main(ep_dir):
     put("agua", sc["correccion"]["start"] - 1.0, 0.9)
     put("agua", sc["correccion"]["start"] + 2.6, 0.7)
     put("whoosh", L["N2"]["start"] - 1.0, 0.7); put("swell", total - 3.5, 0.7)
-    mix = voice * 1.0 + mus * 0.55 + fx * 0.55
-    mix = mix / max(1.0, np.abs(mix).max() / 0.95)
-    adir = os.path.join(ROOT, "05_audio");
-    write_wav(os.path.join(adir, "musica", f"{eid}_musica.wav"), mus * 0.55)
-    write_wav(os.path.join(adir, "sfx", f"{eid}_efectos.wav"), fx * 0.55)
-    write_wav(os.path.join(adir, f"{eid}_mezcla_final.wav"), mix)
-    print(f"OK {eid}: duración {total:.2f}s, {len(lines)} líneas")
-    for ln in lines:
-        print(f"  {ln['id']:3} {ln['personaje']:9} {ln['start']:6.2f}-{ln['end']:6.2f}")
 
 
 if __name__ == "__main__":

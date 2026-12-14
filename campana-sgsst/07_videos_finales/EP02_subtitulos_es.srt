@@ -1,0 +1,87 @@
+1
+00:00:01,200 --> 00:00:05,061
+La seguridad comienza antes de trabajar, con una buena planeación.
+
+2
+00:00:07,661 --> 00:00:12,026
+Yesid: Hoy toca habilitar el conexionado de los calentadores de las bombas de efluentes.
+
+3
+00:00:12,377 --> 00:00:16,426
+Yesid: Listo, ya bajé el breaker, y es solo control de ciento veinte voltios.
+
+4
+00:00:16,426 --> 00:00:17,988
+Yesid: Saco el cubículo y arranco.
+
+5
+00:00:18,587 --> 00:00:22,970
+Martín: ¡Yesid, espera! Que el breaker esté en OFF no quiere decir que no haya tensión.
+
+6
+00:00:23,321 --> 00:00:25,512
+Yesid: ¡Uy, tiene razón, Martín! Me confié.
+
+7
+00:00:26,012 --> 00:00:30,324
+Martín: Frente al cubículo, un arco eléctrico te puede causar quemaduras graves,
+
+8
+00:00:30,324 --> 00:00:33,199
+Martín: y un conductor energizado te puede electrocutar.
+
+9
+00:00:33,549 --> 00:00:37,019
+Yesid: Y los filos de la lámina del cubículo también cortan las manos.
+
+10
+00:00:37,519 --> 00:00:38,663
+Martín: Por eso planeamos:
+
+11
+00:00:38,663 --> 00:00:42,856
+Martín: AST, permiso de trabajo y coordinación con el supervisor del área.
+
+12
+00:00:43,206 --> 00:00:45,585
+Martín: Me pongo traje contra arco con careta,
+
+13
+00:00:45,585 --> 00:00:50,532
+Martín: guantes dieléctricos clase cero y botas dieléctricas, sobre tapete dieléctrico.
+
+14
+00:00:50,882 --> 00:00:53,758
+Martín: Toda maniobra del breaker, ubicado a un costado.
+
+15
+00:00:53,758 --> 00:00:57,234
+Martín: Luego bloqueo con candado y pongo la tarjeta de no operar.
+
+16
+00:00:57,584 --> 00:00:58,853
+Martín: Pruebo el multímetro,
+
+17
+00:00:58,853 --> 00:01:02,660
+Martín: verifico ausencia de tensión aguas arriba y lo vuelvo a probar.
+
+18
+00:01:03,260 --> 00:01:07,424
+Yesid: Ahora sí: cableo con guantes anticorte, sin pasar la mano por los filos.
+
+19
+00:01:07,774 --> 00:01:12,574
+Martín: Y al introducir el cubículo y energizar, otra vez de costado y con todo el equipo.
+
+20
+00:01:12,924 --> 00:01:16,891
+Yesid: Aprendido: OFF no es lo mismo que sin tensión. Primero se verifica.
+
+21
+00:01:17,891 --> 00:01:22,890
+Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura.
+
+22
+00:01:22,890 --> 00:01:26,818
+La seguridad comienza antes de trabajar, con una buena planeación.

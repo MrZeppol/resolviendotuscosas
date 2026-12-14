@@ -7,6 +7,7 @@ Serie de videos cortos (60–90 s) de prevención de accidentes y enfermedades l
 - **Video final (único, listo para WhatsApp):** `07_videos_finales/EP01_FINAL_WhatsApp.mp4` (84,6 s, 1080p, ~10,8 MB, subtítulos visibles en los diálogos; el lema y el mensaje de cierre se muestran una sola vez, como título arriba)
 - Cada episodio genera **un solo video**: liviano, en 1080p y compatible con WhatsApp, celulares, PC y TV. Las versiones anteriores quedan en `07_videos_finales/respaldos/` (no se comparten).
 - Subtítulos sueltos: `07_videos_finales/EP01_subtitulos_es.srt`
+- **EP02 «¡En OFF no basta! Verifica antes de tocar»:** `07_videos_finales/EP02_FINAL_WhatsApp.mp4` (89,5 s, 1080p, ~10,1 MB) · subtítulos `07_videos_finales/EP02_subtitulos_es.srt` · control de calidad `09_documentacion/CONTROL_CALIDAD_EP02.md`
 
 ### 📁 Organización
 | Carpeta | Contenido |

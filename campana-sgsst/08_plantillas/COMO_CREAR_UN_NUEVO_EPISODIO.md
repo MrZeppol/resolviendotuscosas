@@ -16,17 +16,18 @@ MENSAJE FINAL: ...
 ## Lo que hace el equipo de producción (Claude)
 1. **Análisis SST** → copia `02_guiones/EP01_analisis_tecnico_SST.md`: etapas, peligros, consecuencias, controles por jerarquía, EPP, fuentes y requisitos legales. Nada se inventa: todo sale del AST, la matriz y los procedimientos de JM.
 2. **Guion** → copia `08_plantillas/EPXX_plantilla/episodio.json` a `04_escenas/EP02/episodio.json` y reemplaza los textos. Cada línea tiene:
-   - `personaje`: NARRADORA, WILIN, YESID (o los nuevos personajes cuando tengan voz asignada),
+   - `personaje`: NARRADORA, WILIN, YESID, MARTIN (o los nuevos personajes cuando tengan voz asignada en `voces`; `tono` < 1 hace la voz más grave y `nombre` es como aparece en el subtítulo, p. ej. «Martín»),
    - `texto`: lo que se ve en el subtítulo,
    - `tts` (opcional): cómo debe pronunciarlo la voz (siglas en forma fonética),
    - `escena`: intro, llegada, alto, peligros, controles, epp, correccion, cierre.
-3. **Escenas** → copia `08_plantillas/EPXX_plantilla/escenas.js` a `04_escenas/EP02/escenas.js` y cambia: el escenario (funciones `edificio`, `unidad`, `tablero`...), las tarjetas de peligro (`callout`), la lista de controles (`lista`) y las etiquetas de EPP.
+   - Además, en el mismo archivo: `musica` (momentos de silencio y tensión) y `efectos` (qué sonido va en qué frase y en qué fracción de ella). Ver `04_escenas/EP02/episodio.json` como ejemplo.
+3. **Escenas** → copia el `escenas.js` del episodio más parecido (EP01: exterior con equipo y tablero; EP02: sala eléctrica con cubículos) y cambia: el escenario (funciones `edificio`, `unidad`, `tablero`...), las tarjetas de peligro (`callout`), la lista de controles (`lista`) y las etiquetas de EPP. EPP disponible en los personajes: gafas, auditiva, guantes (nitrilo, dieléctricos `C.dielectrico`, anticorte `C.anticorte`), delantal, botasCaucho, botasDielec, trajeArco y careta. La función `alcanzar()` del EP02 calcula los brazos para que la mano llegue a un punto exacto (manija, bornera).
 4. **Producción** (un solo comando):
    ```bash
    bash motor/producir_episodio.sh EP02
    ```
    Genera voces → línea de tiempo → música y efectos → subtítulos → cuadros de storyboard → video → montaje final. Si ya existía un video final, primero se guarda una copia en `07_videos_finales/respaldos/`.
-5. **Control de calidad** → copia `09_documentacion/CONTROL_CALIDAD_EP01.md` y verifica cada punto.
+5. **Control de calidad** → copia `09_documentacion/CONTROL_CALIDAD_EP02.md` y verifica cada punto.
 6. **Registro** → agrega una fila en `10_registro_episodios/registro_episodios.csv`.
 
 ## Reglas fijas de la serie

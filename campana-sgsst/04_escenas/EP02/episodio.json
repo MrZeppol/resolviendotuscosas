@@ -1,0 +1,94 @@
+{
+  "id": "EP02",
+  "titulo": "¡En OFF no basta! Verifica antes de tocar",
+  "actividad": "Habilitación de conexionado en cubículos para heater de motores – Bombas de efluentes, celda de flotación 3024 (SWG480)",
+  "fuentes_jm": [
+    "AST-0421 Habilitación de conexionado en cubículos para heater de motores Bombas Efluentes celda de flotación 3024 (act. 27/01/2026)",
+    "PR-SGI-25 Procedimiento de Seguridad Eléctrica v6 (versión vigente confirmada por el Líder SGI)",
+    "PR-OPE-09 Aislamiento eléctrico (citado en el AST)",
+    "Procedimiento del cliente 60.450.004 PR – Trabajo seguro para tarea crítica de aislamiento eléctrico y etiquetado de equipos (Rev. 0, 31/03/2021)"
+  ],
+  "voces": {
+    "NARRADORA": {"voz": "ef_dora", "velocidad": 0.95},
+    "YESID":     {"voz": "em_alex", "velocidad": 1.0},
+    "MARTIN":    {"voz": "em_santa", "velocidad": 0.97, "tono": 0.9, "nombre": "Martín"}
+  },
+  "pausa_entre_lineas": 0.35,
+  "lineas": [
+    {"id": "N1", "escena": "intro", "pausa_antes": 1.2, "personaje": "NARRADORA",
+     "texto": "La seguridad comienza antes de trabajar, con una buena planeación."},
+
+    {"id": "Y1", "escena": "llegada", "pausa_antes": 2.6, "personaje": "YESID",
+     "texto": "Hoy toca habilitar el conexionado de los calentadores de las bombas de efluentes."},
+    {"id": "Y2", "escena": "llegada", "personaje": "YESID",
+     "texto": "Listo, ya bajé el breaker, y es solo control de ciento veinte voltios. Saco el cubículo y arranco.",
+     "tts": "Listo, ya bajé el bréiker, y es solo control de ciento veinte voltios. Saco el cubículo y arranco."},
+
+    {"id": "M1", "escena": "alto", "pausa_antes": 0.6, "personaje": "MARTIN",
+     "texto": "¡Yesid, espera! Que el breaker esté en OFF no quiere decir que no haya tensión.",
+     "tts": "¡Yesid, espera! Que el bréiker esté en of, no quiere decir que no haya tensión."},
+    {"id": "Y3", "escena": "alto", "personaje": "YESID",
+     "texto": "¡Uy, tiene razón, Martín! Me confié."},
+
+    {"id": "M2", "escena": "peligros", "pausa_antes": 0.5, "personaje": "MARTIN",
+     "texto": "Frente al cubículo, un arco eléctrico te puede causar quemaduras graves, y un conductor energizado te puede electrocutar."},
+    {"id": "Y4", "escena": "peligros", "personaje": "YESID",
+     "texto": "Y los filos de la lámina del cubículo también cortan las manos."},
+
+    {"id": "M3", "escena": "controles", "pausa_antes": 0.5, "personaje": "MARTIN",
+     "texto": "Por eso planeamos: AST, permiso de trabajo y coordinación con el supervisor del área.",
+     "tts": "Por eso planeamos: a, ese, te. Permiso de trabajo, y coordinación con el supervisor del área."},
+    {"id": "M4", "escena": "controles", "personaje": "MARTIN",
+     "texto": "Me pongo traje contra arco con careta, guantes dieléctricos clase cero y botas dieléctricas, sobre tapete dieléctrico."},
+    {"id": "M5", "escena": "controles", "personaje": "MARTIN",
+     "texto": "Toda maniobra del breaker, ubicado a un costado. Luego bloqueo con candado y pongo la tarjeta de no operar.",
+     "tts": "Toda maniobra del bréiker, ubicado a un costado. Luego bloqueo con candado, y pongo la tarjeta de no operar."},
+    {"id": "M6", "escena": "controles", "personaje": "MARTIN",
+     "texto": "Pruebo el multímetro, verifico ausencia de tensión aguas arriba y lo vuelvo a probar."},
+
+    {"id": "Y5", "escena": "correccion", "pausa_antes": 0.6, "personaje": "YESID",
+     "texto": "Ahora sí: cableo con guantes anticorte, sin pasar la mano por los filos."},
+    {"id": "M7", "escena": "correccion", "personaje": "MARTIN",
+     "texto": "Y al introducir el cubículo y energizar, otra vez de costado y con todo el equipo."},
+    {"id": "Y6", "escena": "correccion", "personaje": "YESID",
+     "texto": "Aprendido: OFF no es lo mismo que sin tensión. Primero se verifica.",
+     "tts": "Aprendido: of, no es lo mismo que sin tensión. Primero se verifica."},
+
+    {"id": "N2", "escena": "cierre", "pausa_antes": 1.0, "personaje": "NARRADORA",
+     "texto": "Todos tenemos la responsabilidad y la autoridad para detener una actividad insegura. La seguridad comienza antes de trabajar, con una buena planeación."}
+  ],
+  "cola_final": 2.7,
+  "musica": [
+    {"modo": "silencio", "desde": {"escena": "alto", "offset": -0.2}, "hasta": {"escena": "alto", "offset": 1.6}},
+    {"modo": "tenso", "desde": {"escena": "alto", "offset": 1.6}, "hasta": {"escena": "controles", "offset": -0.3}}
+  ],
+  "efectos": [
+    {"sfx": "whoosh", "escena": "llegada", "offset": -2.4, "gain": 0.7},
+    {"sfx": "pasos", "escena": "llegada", "offset": -2.2, "gain": 0.8},
+    {"sfx": "golpe_alto", "linea": "M1", "offset": -0.15, "gain": 0.9},
+    {"sfx": "pasos", "linea": "M1", "offset": 0.4, "gain": 0.6},
+    {"sfx": "zumbido", "linea": "M2", "offset": 0.4, "gain": 0.9},
+    {"sfx": "pop", "linea": "M2", "frac": 0.05},
+    {"sfx": "pop", "linea": "M2", "frac": 0.55},
+    {"sfx": "pop", "linea": "Y4", "offset": 0.3},
+    {"sfx": "ding", "linea": "M3", "frac": 0.08, "gain": 0.8},
+    {"sfx": "ding", "linea": "M3", "frac": 0.55, "gain": 0.8},
+    {"sfx": "whoosh", "linea": "M4", "offset": -0.3, "gain": 0.6},
+    {"sfx": "ding", "linea": "M4", "frac": 0.15, "gain": 0.8},
+    {"sfx": "ding", "linea": "M4", "frac": 0.55, "gain": 0.8},
+    {"sfx": "pop", "linea": "M4", "frac": 0.12, "gain": 0.9},
+    {"sfx": "pop", "linea": "M4", "frac": 0.28, "gain": 0.9},
+    {"sfx": "pop", "linea": "M4", "frac": 0.45, "gain": 0.9},
+    {"sfx": "pop", "linea": "M4", "frac": 0.62, "gain": 0.9},
+    {"sfx": "pop", "linea": "M4", "frac": 0.8, "gain": 0.9},
+    {"sfx": "ding", "linea": "M5", "frac": 0.12, "gain": 0.8},
+    {"sfx": "click", "linea": "M5", "frac": 0.25, "gain": 0.9},
+    {"sfx": "ding", "linea": "M5", "frac": 0.6, "gain": 0.8},
+    {"sfx": "candado", "linea": "M5", "frac": 0.62, "gain": 1.0},
+    {"sfx": "ding", "linea": "M6", "frac": 0.1, "gain": 0.8},
+    {"sfx": "pop", "linea": "M6", "frac": 0.05, "gain": 0.7},
+    {"sfx": "pop", "linea": "M6", "frac": 0.35, "gain": 0.7},
+    {"sfx": "pop", "linea": "M6", "frac": 0.62, "gain": 0.7},
+    {"sfx": "click", "linea": "M7", "frac": 0.75, "gain": 0.9}
+  ]
+}

@@ -26,7 +26,8 @@
     azulPant: '#26324a', azulPantSomb: '#1b2436', reflectivo: '#d8dde3',
     cascoBlanco: '#f4f5f2', cascoAzul: '#2f6fd6', amarilloSeg: '#FFC928', rojo: '#E0393E',
     cielo1: '#7fc3ef', cielo2: '#d9f0fb', muro: '#efe3cc', muroSomb: '#d8c8aa', piso: '#b8b1a4', pisoSomb: '#9d968a',
-    texto: '#1d2733', blanco: '#ffffff', nitrilo: '#3a7bd5'
+    texto: '#1d2733', blanco: '#ffffff', nitrilo: '#3a7bd5',
+    trajeArco: '#2f5d8a', trajeArcoOsc: '#22476b', dielectrico: '#d6a300', anticorte: '#7d848c'
   };
 
   // =====================================================================
@@ -86,7 +87,7 @@
     const a1 = lado * ang, a2 = lado * (ang + codo);
     const [ex, ey] = pt(cx, cy, a1, 92);
     const [hx, hy] = pt(ex, ey, a2, 86);
-    const manga = C.verdeJM, sombra = C.verdeJMosc;
+    const manga = pose.epp.trajeArco ? C.trajeArco : C.verdeJM, sombra = pose.epp.trajeArco ? C.trajeArcoOsc : C.verdeJMosc;
     const gcol = typeof guantes === 'string' ? guantes : C.nitrilo;
     const mano = guantes ? gcol : P.piel;
     let s = '';
@@ -173,6 +174,11 @@
     s += `<path d="M-6,-563 L6,-563 L6,-492 L-6,-492 Z" fill="rgba(0,0,0,.08)"/>`;
     s += `<path d="M-40,-530 Q-30,-552 -6,-556" stroke="#fff" stroke-width="6" opacity=".5" fill="none" stroke-linecap="round"/>`;
     s += `<text x="0" y="-506" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="19" fill="${C.naranjaJM}" stroke="#fff" stroke-width=".6">JM</text>`;
+    if (pose.epp.careta) {   // careta (protector facial) contra arco, sujeta al casco
+      s += `<path d="M-60,-486 L60,-486 L56,-404 Q0,-386 -56,-404 Z" fill="rgba(95,150,120,.38)" stroke="#2a2f36" stroke-width="4"/>`;
+      s += `<path d="M-64,-490 L64,-490" stroke="#2a2f36" stroke-width="8" stroke-linecap="round"/>`;
+      s += `<path d="M-40,-476 L-30,-420" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>`;
+    }
     return s;
   }
 
@@ -191,13 +197,17 @@
     [[-1, ph], [1, -ph]].forEach(([sd, a]) => {
       const hx = sd * 26 * bw, hy = -205;
       const [kx, ky] = pt(hx, hy, a, 105), [fx2, fy] = pt(kx, ky, a * .4 - Math.max(0, a) * .2, 100);
-      s += `<path d="M${hx},${hy} L${kx},${ky} L${fx2},${fy - 24}" stroke="${C.azulPantSomb}" stroke-width="${46 * Math.min(1.1, bw)}" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>`;
-      s += `<path d="M${hx},${hy} L${kx},${ky} L${fx2},${fy - 24}" stroke="${C.azulPant}" stroke-width="${40 * Math.min(1.1, bw)}" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>`;
+      const pantS = pose.epp.trajeArco ? C.trajeArcoOsc : C.azulPantSomb, pantC = pose.epp.trajeArco ? C.trajeArco : C.azulPant;
+      s += `<path d="M${hx},${hy} L${kx},${ky} L${fx2},${fy - 24}" stroke="${pantS}" stroke-width="${46 * Math.min(1.1, bw)}" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>`;
+      s += `<path d="M${hx},${hy} L${kx},${ky} L${fx2},${fy - 24}" stroke="${pantC}" stroke-width="${40 * Math.min(1.1, bw)}" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>`;
       // banda reflectiva del pantalón
       s += `<path d="M${lerp(kx, fx2, .45) - 21},${lerp(ky, fy, .45)} L${lerp(kx, fx2, .45) + 21},${lerp(ky, fy, .45)}" stroke="${C.reflectivo}" stroke-width="9"/>`;
       // botas
       const bx = fx2 + sd * 4;
-      if (pose.epp.botasCaucho) {
+      if (pose.epp.botasDielec) {
+        s += `<path d="M${bx - 22},${fy - 52} L${bx + 22},${fy - 52} L${bx + 24},${fy - 6} Q${bx + sd * 30 + 12},${fy - 6} ${bx + sd * 34 + 8},${fy + 6} L${bx - 26},${fy + 6} Z" fill="#17191c"/>`;
+        s += `<rect x="${bx - 28}" y="${fy}" width="62" height="8" rx="3" fill="#d9661c" transform="translate(${sd * 4},0)"/>`;
+      } else if (pose.epp.botasCaucho) {
         s += `<path d="M${bx - 22},${fy - 70} L${bx + 22},${fy - 70} L${bx + 24},${fy - 6} Q${bx + sd * 30 + 12},${fy - 6} ${bx + sd * 34 + 8},${fy + 6} L${bx - 26},${fy + 6} Z" fill="#202326"/>`;
         s += `<rect x="${bx - 23}" y="${fy - 72}" width="46" height="8" rx="3" fill="#ffc928"/>`;
       } else {
@@ -230,6 +240,15 @@
       s += `<path d="M${-tw * .78},-362 L${tw * .78},-362 L${bwid * 1.08},-112 L${-bwid * 1.08},-112 Z" fill="#f3c623" opacity=".93" stroke="#c99a07" stroke-width="3"/>`;
       s += `<path d="M${-tw * .78},-362 L-30,-392 M${tw * .78},-362 L30,-392" stroke="#c99a07" stroke-width="6"/>`;
       s += `<path d="M${-tw * .5},-340 L${-bwid * .6},-130" stroke="#fff" stroke-width="5" opacity=".35"/>`;
+    }
+    // traje contra arco eléctrico (chaqueta larga sobre el uniforme)
+    if (pose.epp.trajeArco) {
+      s += `<path d="M${-tw * 1.04},-380 Q0,-396 ${tw * 1.04},-380 L${bwid * 1.18},-128 Q0,-120 ${-bwid * 1.18},-128 Z" fill="${C.trajeArco}" stroke="${C.trajeArcoOsc}" stroke-width="3"/>`;
+      s += `<path d="M0,-372 L0,-130" stroke="${C.trajeArcoOsc}" stroke-width="5"/>`;
+      s += `<path d="M-26,-390 L0,-366 L26,-390" stroke="${C.trajeArcoOsc}" stroke-width="8" fill="none"/>`;
+      s += `<path d="M${-tw},-290 L${tw},-290 M${-bwid * 1.1},-170 L${bwid * 1.1},-170" stroke="#d7dde3" stroke-width="12"/>`;
+      s += `<rect x="${tw * .12}" y="-356" width="48" height="26" rx="4" fill="#fff"/><text x="${tw * .12 + 24}" y="-344" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="9" fill="${C.texto}">ARC</text><text x="${tw * .12 + 24}" y="-334" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="7.5" fill="${C.texto}">40 cal/cm²</text>`;
+      s += `<rect x="-52" y="-350" width="48" height="18" rx="3" fill="#fff" opacity=".95"/><text x="-28" y="-336.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10" fill="${C.texto}">${P.nombre}</text>`;
     }
     // brazos
     const g = pose.epp.guantes || false;
@@ -277,8 +296,9 @@
     // (lema y mensaje de cierre) ya aparece como título arriba; así no se repite.
     const c = caps.find(c => c.who !== 'NARRADORA' && t >= c.a && t < c.b + .25);
     if (!c) return '';
-    const col = { WILIN: C.naranjaClaro, YESID: '#7fb2ff', NARRADORA: '#9be3b0' }[c.who] || '#fff';
-    const who = c.who === 'NARRADORA' ? '' : c.who.charAt(0) + c.who.slice(1).toLowerCase() + ': ';
+    const col = { WILIN: C.naranjaClaro, YESID: '#7fb2ff', MARTIN: '#ffd46b', NARRADORA: '#9be3b0' }[c.who] || '#fff';
+    const nom = (PERSONAJES[c.who] && PERSONAJES[c.who].nombre) || c.who;
+    const who = c.who === 'NARRADORA' ? '' : nom.charAt(0) + nom.slice(1).toLowerCase() + ': ';
     const words = (who + c.txt);
     // salto de línea si es muy largo
     let lines = [words];
